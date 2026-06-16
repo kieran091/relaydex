@@ -1,0 +1,2127 @@
+openapi: 3.0.3
+info:
+  title: Relay API
+  version: 1.0.0
+  description: |
+    OpenAPI v3 specification for the Relay API, based on the Relay API
+    reference exposed through the relay_server MCP documentation.
+servers:
+  - url: https://api.relay.link
+    description: Mainnet API
+  - url: https://api.testnets.relay.link
+    description: Testnet API
+security:
+  - ApiKeyAuth: []
+  - {}
+tags:
+  - name: Chains
+    description: Chain metadata, route availability, and solver liquidity.
+  - name: Currencies
+    description: Currency metadata, token prices, and swap routing sources.
+  - name: Quotes
+    description: Quote and pricing endpoints for swaps, bridges, and calls.
+  - name: Execution
+    description: Endpoints that submit permits, gasless execution, or accelerated fills.
+  - name: Requests
+    description: Request lookup and intent status endpoints.
+  - name: Transactions
+    description: Transaction indexing and deposit-address reindexing utilities.
+  - name: App Fees
+    description: App fee balance and claim endpoints.
+  - name: Utilities
+    description: Miscellaneous configuration endpoints.
+paths:
+  /chains:
+    get:
+      tags:
+        - Chains
+      operationId: getChains
+      summary: Get supported chains
+      description: Returns all chains available through Relay and their configuration.
+      parameters:
+        - name: includeChains
+          in: query
+          required: false
+          schema:
+            type: string
+            nullable: true
+      responses:
+        "200":
+          description: Supported chains.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChainsResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+  /chains/liquidity:
+    get:
+      tags:
+        - Chains
+      operationId: getChainsLiquidity
+      summary: Get chain liquidity
+      description: Returns solver liquidity balances per currency on a specified chain.
+      parameters:
+        - name: chainId
+          in: query
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Solver balances per currency on the requested chain.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChainLiquidityResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+  /config/v2:
+    get:
+      tags:
+        - Utilities
+      operationId: getConfigV2
+      summary: Get solver capacity data
+      deprecated: true
+      description: Deprecated endpoint that returns solver capacity and optional user data.
+      parameters:
+        - name: originChainId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: destinationChainId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: user
+          in: query
+          required: false
+          description: User address. When supplied, user balance and max bridge amount are returned.
+          schema:
+            type: string
+        - name: currency
+          in: query
+          required: false
+          description: Currency id used to restrict balance and capacity data.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Solver and user configuration.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfigResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /currencies/v2:
+    post:
+      tags:
+        - Currencies
+      operationId: getCurrenciesV2
+      summary: Get currencies
+      description: Returns currency metadata from Relay's curated list.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CurrenciesRequest"
+      responses:
+        "200":
+          description: List of currencies.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrenciesV2Response"
+        "400":
+          $ref: "#/components/responses/Error"
+  /currencies/v1:
+    post:
+      tags:
+        - Currencies
+      operationId: getCurrenciesV1
+      summary: Get currencies
+      deprecated: true
+      description: Deprecated endpoint that returns currency metadata from Relay's curated list.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CurrenciesRequest"
+      responses:
+        "200":
+          description: List of currencies.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrenciesV1Response"
+        "400":
+          $ref: "#/components/responses/Error"
+  /currencies/token/price:
+    get:
+      tags:
+        - Currencies
+      operationId: getTokenPrice
+      summary: Get token price
+      description: Returns the USD price of a token on a specific chain.
+      parameters:
+        - name: address
+          in: query
+          required: true
+          description: Token address.
+          schema:
+            type: string
+        - name: chainId
+          in: query
+          required: true
+          description: Chain ID of the token.
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Token price.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenPriceResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+  /swap-sources:
+    get:
+      tags:
+        - Currencies
+      operationId: getSwapSources
+      summary: Get swap sources
+      description: Returns swap sources that can be included or excluded for routing.
+      parameters:
+        - name: chainId
+          in: query
+          required: false
+          description: Chain ID to get swap sources for.
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Available swap sources.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SwapSourcesResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+  /quote/v2:
+    post:
+      tags:
+        - Quotes
+      operationId: getQuoteV2
+      summary: Get quote
+      description: Returns an executable quote for swapping, bridging, or calling.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteRequest"
+      responses:
+        "200":
+          description: Executable quote.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteResponse"
+        "400":
+          $ref: "#/components/responses/QuoteError"
+        "401":
+          $ref: "#/components/responses/QuoteError"
+        "500":
+          $ref: "#/components/responses/QuoteError"
+  /quote:
+    post:
+      tags:
+        - Quotes
+      operationId: getQuote
+      summary: Get quote
+      deprecated: true
+      description: Deprecated. Use /quote/v2 instead.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteRequest"
+      responses:
+        "200":
+          description: Executable quote.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteResponse"
+        "400":
+          $ref: "#/components/responses/QuoteError"
+        "401":
+          $ref: "#/components/responses/QuoteError"
+        "500":
+          $ref: "#/components/responses/QuoteError"
+  /price:
+    post:
+      tags:
+        - Quotes
+      operationId: getPrice
+      summary: Get price
+      deprecated: true
+      description: Deprecated endpoint that returns a lightweight quote without calldata or steps.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PriceRequest"
+      responses:
+        "200":
+          description: Lightweight quote.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PriceResponse"
+        "400":
+          $ref: "#/components/responses/QuoteError"
+        "401":
+          $ref: "#/components/responses/QuoteError"
+        "500":
+          $ref: "#/components/responses/QuoteError"
+  /execute:
+    post:
+      tags:
+        - Execution
+      operationId: executeGaslessTransactions
+      summary: Execute gasless transactions
+      description: Executes gasless transactions.
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExecuteRequest"
+      responses:
+        "200":
+          description: Transaction successfully queued for execution.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecuteResponse"
+        "400":
+          description: Bad Request - invalid input or simulation failure.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecuteErrorResponse"
+        "401":
+          description: Unauthorized - missing or invalid API key or referrer.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /execute/permits:
+    post:
+      tags:
+        - Execution
+      operationId: submitPermit
+      summary: Submit permit
+      description: Submits a permit from a quote API response.
+      parameters:
+        - name: signature
+          in: query
+          required: true
+          description: Permit signature.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitPermitRequest"
+      responses:
+        "200":
+          description: Permit submitted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmitPermitResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+  /fast-fill:
+    post:
+      tags:
+        - Execution
+      operationId: fastFill
+      summary: Fast fill
+      description: Accelerates the destination fill for a request.
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FastFillRequest"
+      responses:
+        "200":
+          description: Request was queued or had already been executed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+  /intents/status/v3:
+    get:
+      tags:
+        - Requests
+      operationId: getIntentStatusV3
+      summary: Get status
+      description: Returns the current status of an intent.
+      parameters:
+        - name: requestId
+          in: query
+          required: true
+          description: Unique Relay request id.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Intent status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IntentStatusV3Response"
+        "400":
+          $ref: "#/components/responses/Error"
+  /intents/status:
+    get:
+      tags:
+        - Requests
+      operationId: getIntentStatus
+      summary: Get execution status
+      deprecated: true
+      description: Deprecated. Returns the current status of an intent.
+      parameters:
+        - name: requestId
+          in: query
+          required: true
+          description: Unique Relay request id.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Intent status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IntentStatusResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+  /requests/v2:
+    get:
+      tags:
+        - Requests
+      operationId: getRequestsV2
+      summary: Get requests
+      description: Returns cross-chain transactions.
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: Maximum number of requests to return per page.
+          schema:
+            type: number
+            default: 20
+        - name: continuation
+          in: query
+          required: false
+          description: Pagination cursor returned by a previous response.
+          schema:
+            type: string
+        - name: user
+          in: query
+          required: false
+          description: Filter requests where this address is the sender or recipient.
+          schema:
+            type: string
+        - name: hash
+          in: query
+          required: false
+          description: Filter requests by an origin or destination transaction hash.
+          schema:
+            type: string
+        - name: originChainId
+          in: query
+          required: false
+          description: Filter requests where this is the origin chain.
+          schema:
+            type: number
+        - name: destinationChainId
+          in: query
+          required: false
+          description: Filter requests where this is the destination chain.
+          schema:
+            type: number
+        - name: privateChainsToInclude
+          in: query
+          required: false
+          description: Comma-separated list of private chain UUIDs to include.
+          schema:
+            type: string
+        - name: id
+          in: query
+          required: false
+          description: Filter by Relay requestId.
+          schema:
+            type: string
+        - name: orderId
+          in: query
+          required: false
+          description: Filter by protocol-level orderId.
+          schema:
+            type: string
+        - name: includeOrderData
+          in: query
+          required: false
+          description: Include the raw orderData blob in each request.
+          schema:
+            type: boolean
+        - name: startTimestamp
+          in: query
+          required: false
+          description: Filter requests created at or after this Unix timestamp, in seconds.
+          schema:
+            type: number
+        - name: endTimestamp
+          in: query
+          required: false
+          description: Filter requests created at or before this Unix timestamp, in seconds.
+          schema:
+            type: number
+        - name: startBlock
+          in: query
+          required: false
+          description: Filter requests by origin-chain block number, inclusive lower bound.
+          schema:
+            type: number
+        - name: endBlock
+          in: query
+          required: false
+          description: Filter requests by origin-chain block number, inclusive upper bound.
+          schema:
+            type: number
+        - name: chainId
+          in: query
+          required: false
+          description: Get all requests for a single chain in either direction.
+          schema:
+            type: string
+        - name: referrer
+          in: query
+          required: false
+          description: Filter by referrer supplied at quote time.
+          schema:
+            type: string
+        - name: depositAddress
+          in: query
+          required: false
+          description: Filter by deposit address.
+          schema:
+            type: string
+        - name: includeChildRequests
+          in: query
+          required: false
+          description: Include child transactions linked to the original request.
+          schema:
+            type: boolean
+        - name: status
+          in: query
+          required: false
+          description: Filter requests by status.
+          schema:
+            $ref: "#/components/schemas/RequestFilterStatus"
+        - name: apiKey
+          in: query
+          required: false
+          description: Filter requests by the API key that created them.
+          schema:
+            type: string
+        - name: sortBy
+          in: query
+          required: false
+          description: Field to sort by.
+          schema:
+            type: string
+            enum:
+              - createdAt
+              - updatedAt
+            default: createdAt
+        - name: sortDirection
+          in: query
+          required: false
+          description: Sort direction.
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+      responses:
+        "200":
+          description: Cross-chain transactions.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RequestsResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+  /transactions/index:
+    post:
+      tags:
+        - Transactions
+      operationId: indexTransaction
+      summary: Index transaction
+      description: Notifies Relay to fetch traces and detect internal deposits.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionIndexRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/Message"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+  /transactions/single:
+    post:
+      tags:
+        - Transactions
+      operationId: indexSingleTransaction
+      summary: Index single transaction
+      description: Notifies Relay to index transfers, wraps, and unwraps.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionSingleRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/Message"
+        "400":
+          $ref: "#/components/responses/Error"
+  /transactions/deposit-address/reindex:
+    post:
+      tags:
+        - Transactions
+      operationId: reindexDepositAddress
+      summary: Reindex deposit address
+      description: Re-checks balances of a previously registered deposit address and queues withdrawals for currencies with a non-zero balance.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DepositAddressReindexRequest"
+      responses:
+        "200":
+          description: Reindex outcome.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DepositAddressReindexResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "429":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+  /app-fees/{wallet}/balances:
+    get:
+      tags:
+        - App Fees
+      operationId: getAppFeeBalances
+      summary: Get app fee balances
+      description: Returns app fee balances for a specific wallet.
+      parameters:
+        - name: wallet
+          in: path
+          required: true
+          description: Wallet to get app fees for.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: App fee balances.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppFeeBalancesResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+  /app-fees/{wallet}/claim:
+    post:
+      tags:
+        - App Fees
+      operationId: claimAppFees
+      summary: Claim app fees
+      description: Claims app fees for a specific wallet.
+      parameters:
+        - name: wallet
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClaimAppFeesRequest"
+      responses:
+        "200":
+          description: Claim steps.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClaimAppFeesResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+      description: Optional API key for higher rate limits unless an operation marks it as required.
+  responses:
+    Message:
+      description: Default message response.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/MessageResponse"
+    Error:
+      description: Error response.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    QuoteError:
+      description: Quote error response.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/QuoteErrorResponse"
+  schemas:
+    VmType:
+      type: string
+      enum:
+        - bvm
+        - evm
+        - svm
+        - tvm
+        - tonvm
+        - hypevm
+        - lvm
+    TradeType:
+      type: string
+      description: Whether amount is interpreted as input, exact output, or expected output.
+      enum:
+        - EXACT_INPUT
+        - EXACT_OUTPUT
+        - EXPECTED_OUTPUT
+    SponsoredFeeComponent:
+      type: string
+      enum:
+        - execution
+        - swap
+        - relay
+        - app
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      additionalProperties: true
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        error:
+          type: string
+        code:
+          type: string
+        errorCode:
+          type: string
+        errorData:
+          type: string
+        requestId:
+          type: string
+        details:
+          description: Endpoint-specific error details.
+      additionalProperties: true
+    QuoteErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        errorCode:
+          type: string
+        errorData:
+          type: string
+      additionalProperties: true
+    Metadata:
+      type: object
+      properties:
+        logoURI:
+          type: string
+        verified:
+          type: boolean
+        isNative:
+          type: boolean
+      additionalProperties: true
+    Currency:
+      type: object
+      properties:
+        id:
+          type: string
+        chainId:
+          type: number
+        address:
+          type: string
+        symbol:
+          type: string
+        name:
+          type: string
+        decimals:
+          type: number
+        supportsBridging:
+          type: boolean
+        supportsPermit:
+          type: boolean
+        withdrawalFee:
+          type: number
+        depositFee:
+          type: number
+        surgeEnabled:
+          type: boolean
+        vmType:
+          $ref: "#/components/schemas/VmType"
+        metadata:
+          $ref: "#/components/schemas/Metadata"
+      additionalProperties: true
+    CurrencyAmount:
+      type: object
+      properties:
+        currency:
+          $ref: "#/components/schemas/Currency"
+        amount:
+          type: string
+        amountFormatted:
+          type: string
+        amountUsd:
+          type: string
+        amountUsdCurrent:
+          type: string
+        minimumAmount:
+          type: string
+      additionalProperties: true
+    TransactionCall:
+      type: object
+      properties:
+        to:
+          type: string
+        value:
+          type: string
+        data:
+          type: string
+        originalTxValue:
+          type: string
+      additionalProperties: true
+    Authorization:
+      type: object
+      required:
+        - chainId
+        - address
+        - nonce
+        - yParity
+        - r
+        - s
+      properties:
+        chainId:
+          type: number
+        address:
+          type: string
+        nonce:
+          type: number
+        yParity:
+          type: number
+        r:
+          type: string
+        s:
+          type: string
+    AppFee:
+      type: object
+      properties:
+        recipient:
+          type: string
+          description: Address that will receive the app fee.
+        fee:
+          type: string
+          description: App fee in basis points, e.g. 100 = 1%.
+      additionalProperties: true
+    QuoteRequest:
+      type: object
+      required:
+        - user
+        - originChainId
+        - destinationChainId
+        - originCurrency
+        - destinationCurrency
+        - amount
+        - tradeType
+      properties:
+        user:
+          type: string
+          description: Address depositing funds on the origin chain and submitting transactions or signatures.
+          default: "0x03508bb71268bba25ecacc8f620e01866650532c"
+        originChainId:
+          type: number
+          default: 8453
+        destinationChainId:
+          type: number
+          default: 10
+        originCurrency:
+          type: string
+          default: "0x0000000000000000000000000000000000000000"
+        destinationCurrency:
+          type: string
+          default: "0x0000000000000000000000000000000000000000"
+        amount:
+          type: string
+          description: Amount in the smallest unit of the specified currency, e.g. wei for ETH.
+          default: "1000000000000000000"
+        tradeType:
+          allOf:
+            - $ref: "#/components/schemas/TradeType"
+          default: EXACT_INPUT
+        recipient:
+          type: string
+          description: Address receiving funds on the destination chain. Defaults to user when omitted.
+        txs:
+          type: array
+          items:
+            $ref: "#/components/schemas/TransactionCall"
+        txsGasLimit:
+          type: number
+          description: Total gas limit for destination chain call transactions.
+        authorizationList:
+          type: array
+          description: Authorization list for EIP-7702 transactions.
+          items:
+            $ref: "#/components/schemas/Authorization"
+        additionalData:
+          type: object
+          properties:
+            userPublicKey:
+              type: string
+              description: Public key for Bitcoin P2SH origin requests.
+          additionalProperties: true
+        referrer:
+          type: string
+        referrerAddress:
+          type: string
+        refundTo:
+          type: string
+          description: Address to send refunds to if execution fails.
+        refundOnOrigin:
+          type: boolean
+          description: Always refund on the origin chain if issues occur.
+        topupGas:
+          type: boolean
+          description: Include a gas topup to the recipient on destination.
+        topupGasAmount:
+          type: string
+          description: Destination gas topup amount in USD decimal format.
+        enableTrueExactOutput:
+          type: boolean
+          default: false
+          description: Send swap surplus to the solver EOA for exact output operations.
+        explicitDeposit:
+          type: boolean
+          default: true
+          description: Avoid direct transfers to the depository for EVM v2 protocol flow.
+        useExternalLiquidity:
+          type: boolean
+          description: Use canonical plus bridging for more liquidity.
+        useFallbacks:
+          type: boolean
+          description: Enable fallback routes.
+        usePermit:
+          type: boolean
+          description: Use permit when bridging supported currencies such as USDC.
+        permitExpiry:
+          type: number
+          description: Permit validity duration in seconds.
+        useDepositAddress:
+          type: boolean
+          description: Use a deposit address for bridging when calldata cannot be sent with the transaction.
+        strict:
+          type: boolean
+          description: Use a strict deposit address tied to a specific order.
+        slippageTolerance:
+          type: string
+          description: Slippage tolerance in basis points.
+        latePaymentSlippageTolerance:
+          type: string
+          description: Slippage tolerance for destination gas if deposit happens after the order deadline.
+        appFees:
+          type: array
+          items:
+            $ref: "#/components/schemas/AppFee"
+        gasLimitForDepositSpecifiedTxs:
+          type: number
+        forceSolverExecution:
+          type: boolean
+        subsidizeFees:
+          type: boolean
+          description: Whether the sponsor should pay request fees.
+        sponsoredFeeComponents:
+          type: array
+          items:
+            $ref: "#/components/schemas/SponsoredFeeComponent"
+        maxSubsidizationAmount:
+          type: string
+          description: Max subsidization amount in USDC decimal format.
+        subsidizeRent:
+          type: boolean
+          description: Whether the sponsor should pay Solana rent.
+        includedSwapSources:
+          type: array
+          items:
+            type: string
+        excludedSwapSources:
+          type: array
+          items:
+            type: string
+        includedOriginSwapSources:
+          type: array
+          items:
+            type: string
+        includedDestinationSwapSources:
+          type: array
+          items:
+            type: string
+        originGasOverhead:
+          type: number
+        depositFeePayer:
+          type: string
+        maxRouteLength:
+          type: number
+        useSharedAccounts:
+          type: boolean
+        includeComputeUnitLimit:
+          type: boolean
+        overridePriceImpact:
+          type: boolean
+        disableOriginSwaps:
+          type: boolean
+        fixedRate:
+          type: string
+      additionalProperties: true
+    PriceRequest:
+      type: object
+      required:
+        - user
+        - originChainId
+        - destinationChainId
+        - originCurrency
+        - destinationCurrency
+        - amount
+        - tradeType
+      properties:
+        user:
+          type: string
+        originChainId:
+          type: number
+        destinationChainId:
+          type: number
+        originCurrency:
+          type: string
+        destinationCurrency:
+          type: string
+        amount:
+          type: string
+        tradeType:
+          $ref: "#/components/schemas/TradeType"
+        recipient:
+          type: string
+        txs:
+          type: array
+          items:
+            $ref: "#/components/schemas/TransactionCall"
+        referrer:
+          type: string
+        refundTo:
+          type: string
+        refundOnOrigin:
+          type: boolean
+        useExternalLiquidity:
+          type: boolean
+        useFallbacks:
+          type: boolean
+        usePermit:
+          type: boolean
+        useDepositAddress:
+          type: boolean
+        slippageTolerance:
+          type: string
+        appFees:
+          type: array
+          items:
+            $ref: "#/components/schemas/AppFee"
+      additionalProperties: true
+    StepCheck:
+      type: object
+      properties:
+        endpoint:
+          type: string
+        method:
+          type: string
+      additionalProperties: true
+    StepItem:
+      type: object
+      properties:
+        status:
+          type: string
+          description: Completion status for this step item.
+        data:
+          description: VM-specific transaction or signature payload.
+        check:
+          $ref: "#/components/schemas/StepCheck"
+      additionalProperties: true
+    Step:
+      type: object
+      required:
+        - id
+        - action
+        - description
+        - kind
+        - items
+      properties:
+        id:
+          type: string
+          enum:
+            - deposit
+            - approve
+            - authorize
+            - authorize1
+            - authorize2
+            - swap
+            - send
+        action:
+          type: string
+        description:
+          type: string
+        kind:
+          type: string
+          description: Step kind, commonly transaction or signature.
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/StepItem"
+        requestId:
+          type: string
+        depositAddress:
+          type: string
+      additionalProperties: true
+    FeeBreakdown:
+      type: object
+      properties:
+        gas:
+          allOf:
+            - $ref: "#/components/schemas/CurrencyAmount"
+          description: Origin chain gas fee.
+        relayer:
+          allOf:
+            - $ref: "#/components/schemas/CurrencyAmount"
+          description: Full relayer fee.
+        relayerGas:
+          allOf:
+            - $ref: "#/components/schemas/CurrencyAmount"
+          description: Destination chain gas fee.
+        relayerService:
+          allOf:
+            - $ref: "#/components/schemas/CurrencyAmount"
+          description: Relay solver fee.
+        app:
+          allOf:
+            - $ref: "#/components/schemas/CurrencyAmount"
+          description: Fees paid to the app.
+        subsidized:
+          allOf:
+            - $ref: "#/components/schemas/CurrencyAmount"
+          description: Fees subsidized by the request sponsor.
+      additionalProperties: true
+    PriceImpact:
+      type: object
+      properties:
+        usd:
+          type: string
+        percent:
+          type: string
+      additionalProperties: true
+    SlippageTolerance:
+      type: object
+      properties:
+        usd:
+          type: string
+        value:
+          type: string
+        percent:
+          type: string
+      additionalProperties: true
+    QuoteDetails:
+      type: object
+      description: Summary of the swap or bridge action.
+      properties:
+        operation:
+          type: string
+          description: Operation to perform, such as send, swap, wrap, unwrap, or bridge.
+        timeEstimate:
+          type: number
+        userBalance:
+          type: string
+        sender:
+          type: string
+        recipient:
+          type: string
+        currencyIn:
+          $ref: "#/components/schemas/CurrencyAmount"
+        currencyOut:
+          $ref: "#/components/schemas/CurrencyAmount"
+        refundCurrency:
+          $ref: "#/components/schemas/CurrencyAmount"
+        totalImpact:
+          $ref: "#/components/schemas/PriceImpact"
+        swapImpact:
+          $ref: "#/components/schemas/PriceImpact"
+        expandedPriceImpact:
+          type: object
+          additionalProperties: true
+        rate:
+          type: string
+        slippageTolerance:
+          type: object
+          properties:
+            origin:
+              $ref: "#/components/schemas/SlippageTolerance"
+            destination:
+              $ref: "#/components/schemas/SlippageTolerance"
+          additionalProperties: true
+        route:
+          type: object
+          additionalProperties: true
+      additionalProperties: true
+    FeeSponsorshipPhase:
+      type: object
+      properties:
+        selectedComponents:
+          type: array
+          items:
+            $ref: "#/components/schemas/SponsoredFeeComponent"
+        capHit:
+          type: boolean
+        components:
+          type: object
+          additionalProperties: true
+        sponsoredTotal:
+          $ref: "#/components/schemas/CurrencyAmount"
+        userPaysTotal:
+          $ref: "#/components/schemas/CurrencyAmount"
+        maxSubsidizationAmount:
+          type: string
+        sponsorPayment:
+          type: object
+          additionalProperties: true
+      additionalProperties: true
+    FeeSponsorship:
+      type: object
+      properties:
+        quoted:
+          $ref: "#/components/schemas/FeeSponsorshipPhase"
+        actual:
+          $ref: "#/components/schemas/FeeSponsorshipPhase"
+      additionalProperties: true
+    QuoteResponse:
+      type: object
+      properties:
+        steps:
+          type: array
+          description: Steps detailing what needs to be done to execute the quote.
+          items:
+            $ref: "#/components/schemas/Step"
+        fees:
+          $ref: "#/components/schemas/FeeBreakdown"
+        feeSponsorship:
+          $ref: "#/components/schemas/FeeSponsorship"
+        details:
+          $ref: "#/components/schemas/QuoteDetails"
+        breakdown:
+          type: array
+          items:
+            type: object
+            properties:
+              value:
+                type: string
+              timeEstimate:
+                type: number
+            additionalProperties: true
+        balances:
+          type: object
+          additionalProperties: true
+      additionalProperties: true
+    PriceResponse:
+      type: object
+      properties:
+        fees:
+          $ref: "#/components/schemas/FeeBreakdown"
+        details:
+          $ref: "#/components/schemas/QuoteDetails"
+      additionalProperties: true
+    ExplorerPaths:
+      type: object
+      nullable: true
+      properties:
+        transaction:
+          type: string
+        address:
+          type: string
+        token:
+          type: string
+      additionalProperties: true
+    ChainContracts:
+      type: object
+      properties:
+        multicall3:
+          type: string
+        multicaller:
+          type: string
+        onlyOwnerMulticaller:
+          type: string
+        relayReceiver:
+          type: string
+        erc20Router:
+          type: string
+        approvalProxy:
+          type: string
+        v3:
+          type: object
+          properties:
+            erc20Router:
+              type: string
+            approvalProxy:
+              type: string
+          additionalProperties: true
+      additionalProperties: true
+    ChainProtocol:
+      type: object
+      properties:
+        v2:
+          type: object
+          properties:
+            chainId:
+              type: string
+              nullable: true
+            depository:
+              type: string
+              nullable: true
+            depositoryVault:
+              type: string
+              nullable: true
+          additionalProperties: true
+      additionalProperties: true
+    Chain:
+      type: object
+      properties:
+        id:
+          type: number
+        name:
+          type: string
+        displayName:
+          type: string
+        httpRpcUrl:
+          type: string
+        wsRpcUrl:
+          type: string
+        explorerUrl:
+          type: string
+        explorerName:
+          type: string
+        explorerPaths:
+          $ref: "#/components/schemas/ExplorerPaths"
+        depositEnabled:
+          type: boolean
+        tokenSupport:
+          type: string
+          enum:
+            - All
+            - Limited
+        disabled:
+          type: boolean
+        partialDisableLimit:
+          type: number
+        blockProductionLagging:
+          type: boolean
+        currency:
+          $ref: "#/components/schemas/Currency"
+        withdrawalFee:
+          type: number
+        depositFee:
+          type: number
+        surgeEnabled:
+          type: boolean
+        featuredTokens:
+          type: array
+          items:
+            $ref: "#/components/schemas/Currency"
+        erc20Currencies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Currency"
+        solverCurrencies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Currency"
+        iconUrl:
+          type: string
+          nullable: true
+        logoUrl:
+          type: string
+          nullable: true
+        brandColor:
+          type: string
+          nullable: true
+        contracts:
+          $ref: "#/components/schemas/ChainContracts"
+        vmType:
+          $ref: "#/components/schemas/VmType"
+        explorerQueryParams:
+          type: object
+          nullable: true
+          additionalProperties: true
+        baseChainId:
+          type: number
+          nullable: true
+        statusMessage:
+          type: string
+          nullable: true
+        solverAddresses:
+          type: array
+          items:
+            type: string
+        tags:
+          type: array
+          items:
+            type: string
+        protocol:
+          $ref: "#/components/schemas/ChainProtocol"
+      additionalProperties: true
+    ChainsResponse:
+      type: object
+      properties:
+        chains:
+          type: array
+          description: Supported chains.
+          items:
+            $ref: "#/components/schemas/Chain"
+      additionalProperties: true
+    ChainLiquidity:
+      type: object
+      properties:
+        chainId:
+          type: number
+        currencyId:
+          type: string
+        symbol:
+          type: string
+        address:
+          type: string
+        decimals:
+          type: number
+        balance:
+          type: string
+          description: Solver balance in the currency's smallest unit.
+        amountUsd:
+          type: string
+      additionalProperties: true
+    ChainLiquidityResponse:
+      type: object
+      properties:
+        liquidity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChainLiquidity"
+      additionalProperties: true
+    ConfigResponse:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        user:
+          type: object
+          properties:
+            balance:
+              type: string
+            maxBridgeAmount:
+              type: string
+          additionalProperties: true
+        fee:
+          type: string
+        solver:
+          type: object
+          properties:
+            address:
+              type: string
+            balance:
+              type: string
+            capacityPerRequest:
+              type: string
+          additionalProperties: true
+        supportsExternalLiquidity:
+          type: boolean
+      additionalProperties: true
+    CurrenciesRequest:
+      type: object
+      properties:
+        defaultList:
+          type: boolean
+          description: Return default currencies.
+        chainIds:
+          type: array
+          description: Chain IDs to search for currencies.
+          items:
+            type: number
+        term:
+          type: string
+          description: Search term for currencies.
+        address:
+          type: string
+          description: Address of the currency contract.
+        currencyId:
+          type: string
+          description: Currency ID to search for.
+        tokens:
+          type: array
+          description: Token identifiers, formatted like chainId:address.
+          items:
+            type: string
+        verified:
+          type: boolean
+        limit:
+          type: number
+          default: 20
+        includeAllChains:
+          type: boolean
+        useExternalSearch:
+          type: boolean
+        depositAddressOnly:
+          type: boolean
+      additionalProperties: true
+    CurrencyListItem:
+      allOf:
+        - $ref: "#/components/schemas/Currency"
+        - type: object
+          properties:
+            groupID:
+              type: string
+    CurrenciesV2Response:
+      type: object
+      properties:
+        items:
+          description: Currency result or result collection returned by the v2 endpoint.
+          oneOf:
+            - $ref: "#/components/schemas/CurrencyListItem"
+            - type: array
+              items:
+                $ref: "#/components/schemas/CurrencyListItem"
+      additionalProperties: true
+    CurrenciesV1Response:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CurrencyListItem"
+      additionalProperties: true
+    TokenPriceResponse:
+      type: object
+      properties:
+        price:
+          type: number
+          description: Token price in USD.
+      additionalProperties: true
+    SwapSourcesResponse:
+      type: object
+      properties:
+        sources:
+          type: array
+          items:
+            type: string
+      additionalProperties: true
+    ExecuteRequest:
+      type: object
+      required:
+        - executionKind
+        - data
+        - executionOptions
+      properties:
+        executionKind:
+          type: string
+          enum:
+            - rawCalls
+        data:
+          type: object
+          required:
+            - chainId
+            - to
+            - data
+            - value
+          properties:
+            chainId:
+              type: integer
+            to:
+              type: string
+            data:
+              type: string
+            value:
+              type: string
+            authorizationList:
+              type: array
+              items:
+                $ref: "#/components/schemas/Authorization"
+          additionalProperties: true
+        executionOptions:
+          type: object
+          required:
+            - referrer
+            - subsidizeFees
+          properties:
+            referrer:
+              type: string
+            subsidizeFees:
+              type: boolean
+            destinationChainExecutionData:
+              type: object
+              properties:
+                calls:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/TransactionCall"
+                authorizationList:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/Authorization"
+              additionalProperties: true
+          additionalProperties: true
+        requestId:
+          type: string
+      additionalProperties: true
+    ExecuteResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        requestId:
+          type: string
+      additionalProperties: true
+    RevertFrame:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+        address:
+          type: string
+        contract:
+          type: string
+        function:
+          type: string
+        selector:
+          type: string
+        error:
+          type: string
+        revertReason:
+          type: string
+        gasUsed:
+          type: string
+      additionalProperties: true
+    RevertDetails:
+      type: object
+      required:
+        - type
+        - label
+        - message
+      properties:
+        type:
+          type: string
+          enum:
+            - errorString
+            - panic
+            - customError
+            - unknownCustomError
+            - empty
+        label:
+          type: string
+        message:
+          type: string
+        selector:
+          type: string
+        name:
+          type: string
+        args:
+          type: object
+          additionalProperties:
+            type: string
+        rawArgsHex:
+          type: string
+      additionalProperties: true
+    ExecuteErrorResponse:
+      allOf:
+        - $ref: "#/components/schemas/ErrorResponse"
+        - type: object
+          properties:
+            details:
+              type: object
+              required:
+                - topLevel
+                - innermost
+                - path
+                - revert
+              properties:
+                topLevel:
+                  $ref: "#/components/schemas/RevertFrame"
+                innermost:
+                  $ref: "#/components/schemas/RevertFrame"
+                path:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/RevertFrame"
+                revert:
+                  $ref: "#/components/schemas/RevertDetails"
+              additionalProperties: true
+    SubmitPermitRequest:
+      type: object
+      required:
+        - kind
+        - requestId
+      properties:
+        kind:
+          type: string
+          description: Signature kind returned in quote steps, e.g. eip3009.
+        requestId:
+          type: string
+        api:
+          type: string
+          enum:
+            - bridge
+            - swap
+            - user-swap
+      additionalProperties: true
+    SubmitPermitResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/Step"
+      additionalProperties: true
+    FastFillRequest:
+      type: object
+      required:
+        - requestId
+      properties:
+        requestId:
+          type: string
+        solverInputCurrencyAmount:
+          type: string
+        maxFillAmountUsd:
+          type: number
+      additionalProperties: true
+    IntentStatusV3Response:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - refund
+            - waiting
+            - depositing
+            - failure
+            - pending
+            - submitted
+            - success
+        details:
+          type: string
+        inTxHashes:
+          type: array
+          items:
+            type: string
+        txHashes:
+          type: array
+          items:
+            type: string
+        updatedAt:
+          type: number
+        originChainId:
+          type: number
+        destinationChainId:
+          type: number
+        quoteCreatedAt:
+          type: number
+      additionalProperties: true
+    IntentStatusResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - failure
+            - fallback
+            - pending
+            - received
+            - success
+        details:
+          type: string
+        inTxHashes:
+          type: array
+          items:
+            type: string
+        txHashes:
+          type: array
+          items:
+            type: string
+        time:
+          type: number
+        originChainId:
+          type: number
+        destinationChainId:
+          type: number
+      additionalProperties: true
+    RequestFilterStatus:
+      type: string
+      enum:
+        - success
+        - failure
+        - refund
+        - pending
+        - depositing
+    RequestStatus:
+      type: string
+      enum:
+        - refund
+        - waiting
+        - depositing
+        - failure
+        - pending
+        - success
+    DepositAddress:
+      type: object
+      nullable: true
+      properties:
+        address:
+          type: string
+        depositAddressType:
+          type: string
+          enum:
+            - strict
+            - open
+        depositor:
+          type: string
+          nullable: true
+        depositTxHash:
+          type: string
+          nullable: true
+      additionalProperties: true
+    RequestTransaction:
+      type: object
+      properties:
+        fee:
+          type: string
+        data:
+          description: Chain-specific transaction payload.
+        stateChanges:
+          description: Chain-specific state changes.
+        hash:
+          type: string
+        block:
+          type: number
+        type:
+          type: string
+        chainId:
+          type: number
+        timestamp:
+          type: number
+        status:
+          type: string
+          enum:
+            - success
+            - failure
+      additionalProperties: true
+    RequestData:
+      type: object
+      properties:
+        slippageTolerance:
+          type: string
+        failReason:
+          type: string
+        refundFailReason:
+          type: string
+        failedTxHash:
+          type: string
+        failedTxBlockNumber:
+          type: number
+        failedCallData:
+          $ref: "#/components/schemas/TransactionCall"
+        subsidizedRequest:
+          type: boolean
+        fees:
+          type: object
+          additionalProperties:
+            type: string
+        feesUsd:
+          type: object
+          additionalProperties:
+            type: string
+        inTxs:
+          type: array
+          items:
+            $ref: "#/components/schemas/RequestTransaction"
+        outTxs:
+          type: array
+          items:
+            $ref: "#/components/schemas/RequestTransaction"
+        currency:
+          type: string
+        currencyObject:
+          $ref: "#/components/schemas/Currency"
+        feeCurrency:
+          type: string
+        feeCurrencyObject:
+          $ref: "#/components/schemas/Currency"
+        appFeeCurrencyObject:
+          $ref: "#/components/schemas/Currency"
+        refundCurrencyData:
+          $ref: "#/components/schemas/CurrencyAmount"
+        appFees:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        subsidizedFee:
+          type: object
+          additionalProperties: true
+        feeSponsorship:
+          $ref: "#/components/schemas/FeeSponsorship"
+        expandedPriceImpact:
+          type: object
+          nullable: true
+          additionalProperties: true
+        paidAppFees:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        platformFee:
+          type: object
+          nullable: true
+          additionalProperties: true
+        metadata:
+          $ref: "#/components/schemas/QuoteDetails"
+        price:
+          type: string
+        usesExternalLiquidity:
+          type: boolean
+        timeEstimate:
+          type: number
+        triggeredByFastFill:
+          type: boolean
+      additionalProperties: true
+    RelayRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Relay requestId.
+        status:
+          $ref: "#/components/schemas/RequestStatus"
+        user:
+          type: string
+        recipient:
+          type: string
+        depositAddress:
+          $ref: "#/components/schemas/DepositAddress"
+        data:
+          $ref: "#/components/schemas/RequestData"
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      additionalProperties: true
+    RequestsResponse:
+      type: object
+      properties:
+        requests:
+          type: array
+          items:
+            $ref: "#/components/schemas/RelayRequest"
+        continuation:
+          type: string
+      additionalProperties: true
+    TransactionIndexRequest:
+      type: object
+      required:
+        - chainId
+        - txHash
+      properties:
+        chainId:
+          type: string
+        txHash:
+          type: string
+        requestId:
+          type: string
+      additionalProperties: true
+    TransactionSingleRequest:
+      type: object
+      required:
+        - requestId
+        - chainId
+        - tx
+      properties:
+        requestId:
+          type: string
+        chainId:
+          type: string
+        tx:
+          type: string
+      additionalProperties: true
+    DepositAddressReindexRequest:
+      type: object
+      required:
+        - chainId
+        - depositAddress
+      properties:
+        chainId:
+          type: number
+        depositAddress:
+          type: string
+        sweep:
+          type: boolean
+          deprecated: true
+          description: Deprecated. No longer supported.
+        targetChainId:
+          type: number
+        currency:
+          type: string
+      additionalProperties: true
+    TriggeredCurrency:
+      type: object
+      properties:
+        currency:
+          type: string
+        symbol:
+          type: string
+        balance:
+          type: string
+      additionalProperties: true
+    DepositAddressReindexResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        triggeredCurrencies:
+          type: array
+          items:
+            $ref: "#/components/schemas/TriggeredCurrency"
+        checkedCurrencies:
+          type: number
+        failedCurrencies:
+          type: number
+      additionalProperties: true
+    AppFeeBalancesResponse:
+      type: object
+      properties:
+        balances:
+          type: array
+          items:
+            $ref: "#/components/schemas/CurrencyAmount"
+        totalBalanceUsd:
+          type: number
+        outstandingFastFillBalanceUsd:
+          type: number
+        availableBalanceUsd:
+          type: number
+      additionalProperties: true
+    ClaimAppFeesRequest:
+      type: object
+      required:
+        - chainId
+        - currency
+        - recipient
+      properties:
+        chainId:
+          type: number
+        currency:
+          type: string
+        recipient:
+          type: string
+        amount:
+          type: string
+      additionalProperties: true
+    ClaimAppFeesResponse:
+      type: object
+      properties:
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/Step"
+      additionalProperties: true

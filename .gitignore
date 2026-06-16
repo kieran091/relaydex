@@ -1,0 +1,35 @@
+# Go build outputs
+bin/
+dist/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Test and coverage artifacts
+coverage.out
+coverage.html
+*.coverprofile
+
+# Dependency and workspace local state
+vendor/
+go.work
+go.work.sum
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
