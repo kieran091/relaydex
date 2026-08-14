@@ -922,10 +922,12 @@ components:
           description: Address depositing funds on the origin chain and submitting transactions or signatures.
           default: "0x03508bb71268bba25ecacc8f620e01866650532c"
         originChainId:
-          type: number
+          type: integer
+          format: int64
           default: 8453
         destinationChainId:
-          type: number
+          type: integer
+          format: int64
           default: 10
         originCurrency:
           type: string

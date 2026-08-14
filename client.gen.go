@@ -967,7 +967,7 @@ type QuoteRequest struct {
 	// AuthorizationList Authorization list for EIP-7702 transactions.
 	AuthorizationList   []Authorization `json:"authorizationList,omitempty"`
 	DepositFeePayer     *string         `json:"depositFeePayer,omitempty"`
-	DestinationChainID  float32         `json:"destinationChainId"`
+	DestinationChainID  int64           `json:"destinationChainId"`
 	DestinationCurrency string          `json:"destinationCurrency"`
 	DisableOriginSwaps  *bool           `json:"disableOriginSwaps,omitempty"`
 
@@ -991,7 +991,7 @@ type QuoteRequest struct {
 
 	// MaxSubsidizationAmount Max subsidization amount in USDC decimal format.
 	MaxSubsidizationAmount *string  `json:"maxSubsidizationAmount,omitempty"`
-	OriginChainID          float32  `json:"originChainId"`
+	OriginChainID          int64    `json:"originChainId"`
 	OriginCurrency         string   `json:"originCurrency"`
 	OriginGasOverhead      *float32 `json:"originGasOverhead,omitempty"`
 	OverridePriceImpact    *bool    `json:"overridePriceImpact,omitempty"`
