@@ -2,6 +2,10 @@
 
 Go SDK generated from the local `openapi.yaml` for the Relay API.
 
+The specification is aligned with the public Relay documentation and its
+published OpenAPI schema. The Requests API uses `GET /requests/v3`; the
+deprecated `GET /requests/v2` operation is not generated.
+
 ## Usage
 
 ```go
@@ -51,6 +55,33 @@ client, err := relaydex.NewClientWithResponses(
 	relaydex.WithRequestEditorFn(relaydex.UserAgentEditor("my-app/1.0")),
 )
 ```
+
+## Requests v3
+
+Requests v3 requires an API key. Configure it once with `APIKeyEditor`, then
+use the generated filter parameters:
+
+```go
+includeTotal := true
+term := "0xtransaction-or-request-id"
+
+requests, err := client.GetRequestsV3WithResponse(ctx, &relaydex.GetRequestsV3Params{
+	Term:         &term,
+	IncludeTotal: &includeTotal,
+})
+if err != nil {
+	log.Fatal(err)
+}
+if requests.JSON200 == nil {
+	log.Fatalf("requests failed with status %d: %s", requests.StatusCode(), requests.Body)
+}
+```
+
+Requests v3 is a breaking replacement for v2. Notable response changes include
+`inTxs[].hash`/`outTxs[].hash` becoming `txHash`, `submitted` and `depositing`
+statuses, consolidated route/fee/app-fee data, and nullable failure reasons.
+See Relay's [migration guide](https://docs.relay.link/references/api/api_guides/migrating-to-requests-v3)
+for the complete field mapping and sunset timeline.
 
 The generated `ClientWithResponses` returns response wrappers containing the
 HTTP status, raw body, and typed JSON fields such as `JSON200` when the response

@@ -151,6 +151,79 @@ func TestQueryParameter(t *testing.T) {
 	}
 }
 
+func TestGetRequestsV3BuildsAuthenticatedRequestAndDecodesResponse(t *testing.T) {
+	t.Parallel()
+
+	httpClient := &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if r.Method != http.MethodGet {
+			t.Fatalf("method = %q", r.Method)
+		}
+		if r.URL.Path != "/requests/v3" {
+			t.Fatalf("path = %q, want /requests/v3", r.URL.Path)
+		}
+		if got := r.Header.Get("x-api-key"); got != "test-key" {
+			t.Fatalf("api key header = %q", got)
+		}
+		if got := r.URL.Query().Get("term"); got != "0xrequest-or-tx" {
+			t.Fatalf("term = %q", got)
+		}
+		if got := r.URL.Query().Get("includeTotal"); got != "true" {
+			t.Fatalf("includeTotal = %q", got)
+		}
+		if got := r.URL.Query().Get("status"); got != "depositing" {
+			t.Fatalf("status = %q", got)
+		}
+
+		return newJSONResponse(http.StatusOK, map[string]any{
+			"requests": []map[string]any{{
+				"id":       "0xrequest",
+				"status":   "submitted",
+				"sender":   "0xsender",
+				"features": []string{"app_fees"},
+				"data": map[string]any{
+					"failReason": nil,
+					"inTxs": []map[string]any{{
+						"txHash": "0xdeposit",
+						"status": "success",
+					}},
+				},
+			}},
+			"total": 1,
+		}), nil
+	})}
+
+	client, err := NewClientWithResponses(
+		"https://example.test",
+		WithHTTPClient(httpClient),
+		WithRequestEditorFn(APIKeyEditor("test-key")),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	resp, err := client.GetRequestsV3WithResponse(context.Background(), &GetRequestsV3Params{
+		Term:         ptr("0xrequest-or-tx"),
+		IncludeTotal: ptr(true),
+		Status:       ptr(RequestFilterStatusDepositing),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.JSON200 == nil || len(resp.JSON200.Requests) != 1 {
+		t.Fatalf("JSON200 = %#v", resp.JSON200)
+	}
+	request := resp.JSON200.Requests[0]
+	if request.Status == nil || *request.Status != RequestStatusSubmitted {
+		t.Fatalf("status = %#v", request.Status)
+	}
+	if request.Data == nil || len(request.Data.InTxs) != 1 || request.Data.InTxs[0].TxHash == nil || *request.Data.InTxs[0].TxHash != "0xdeposit" {
+		t.Fatalf("data = %#v", request.Data)
+	}
+	if resp.JSON200.Total == nil || *resp.JSON200.Total != 1 {
+		t.Fatalf("total = %#v", resp.JSON200.Total)
+	}
+}
+
 func TestNon2xxResponseIsReturned(t *testing.T) {
 	t.Parallel()
 

@@ -38,18 +38,18 @@ func (e ChainTokenSupport) Valid() bool {
 	}
 }
 
-// Defines values for DepositAddressDepositAddressType.
+// Defines values for DepositAddressType.
 const (
-	DepositAddressDepositAddressTypeOpen   DepositAddressDepositAddressType = "open"
-	DepositAddressDepositAddressTypeStrict DepositAddressDepositAddressType = "strict"
+	DepositAddressTypeOpen   DepositAddressType = "open"
+	DepositAddressTypeStrict DepositAddressType = "strict"
 )
 
-// Valid indicates whether the value is a known member of the DepositAddressDepositAddressType enum.
-func (e DepositAddressDepositAddressType) Valid() bool {
+// Valid indicates whether the value is a known member of the DepositAddressType enum.
+func (e DepositAddressType) Valid() bool {
 	switch e {
-	case DepositAddressDepositAddressTypeOpen:
+	case DepositAddressTypeOpen:
 		return true
-	case DepositAddressDepositAddressTypeStrict:
+	case DepositAddressTypeStrict:
 		return true
 	default:
 		return false
@@ -131,6 +131,258 @@ func (e IntentStatusV3ResponseStatus) Valid() bool {
 	}
 }
 
+// Defines values for RequestFailReason.
+const (
+	RequestFailReasonACCOUNTABSTRACTIONGASLIMIT       RequestFailReason = "ACCOUNT_ABSTRACTION_GAS_LIMIT"
+	RequestFailReasonACCOUNTABSTRACTIONINVALIDNONCE   RequestFailReason = "ACCOUNT_ABSTRACTION_INVALID_NONCE"
+	RequestFailReasonACCOUNTABSTRACTIONSIGNATUREERROR RequestFailReason = "ACCOUNT_ABSTRACTION_SIGNATURE_ERROR"
+	RequestFailReasonAMOUNTTOOLOWTOREFUND             RequestFailReason = "AMOUNT_TOO_LOW_TO_REFUND"
+	RequestFailReasonBLOCKEDWALLET                    RequestFailReason = "BLOCKED_WALLET"
+	RequestFailReasonCONTRACTPAUSED                   RequestFailReason = "CONTRACT_PAUSED"
+	RequestFailReasonDEPOSITADDRESSMISMATCH           RequestFailReason = "DEPOSIT_ADDRESS_MISMATCH"
+	RequestFailReasonDEPOSITCHAINMISMATCH             RequestFailReason = "DEPOSIT_CHAIN_MISMATCH"
+	RequestFailReasonDEPOSITCONFIRMATIONTIMEOUT       RequestFailReason = "DEPOSIT_CONFIRMATION_TIMEOUT"
+	RequestFailReasonDEPOSITEDAMOUNTTOOLOWTOFILL      RequestFailReason = "DEPOSITED_AMOUNT_TOO_LOW_TO_FILL"
+	RequestFailReasonDEPOSITREORGED                   RequestFailReason = "DEPOSIT_REORGED"
+	RequestFailReasonDESTINATIONTOKENTRANSFERREJECTED RequestFailReason = "DESTINATION_TOKEN_TRANSFER_REJECTED"
+	RequestFailReasonDOUBLESPEND                      RequestFailReason = "DOUBLE_SPEND"
+	RequestFailReasonERC1155TOOMANYREQUESTED          RequestFailReason = "ERC_1155_TOO_MANY_REQUESTED"
+	RequestFailReasonEXECUTIONREVERTED                RequestFailReason = "EXECUTION_REVERTED"
+	RequestFailReasonFLUIDDEXERROR                    RequestFailReason = "FLUID_DEX_ERROR"
+	RequestFailReasonGASLESSPERMITBALANCETOOLOW       RequestFailReason = "GASLESS_PERMIT_BALANCE_TOO_LOW"
+	RequestFailReasonGENERATESWAPFAILED               RequestFailReason = "GENERATE_SWAP_FAILED"
+	RequestFailReasonINCORRECTDEPOSITCURRENCY         RequestFailReason = "INCORRECT_DEPOSIT_CURRENCY"
+	RequestFailReasonINCORRECTPAYMENT                 RequestFailReason = "INCORRECT_PAYMENT"
+	RequestFailReasonINSUFFICIENTFUNDSFORRENT         RequestFailReason = "INSUFFICIENT_FUNDS_FOR_RENT"
+	RequestFailReasonINSUFFICIENTNATIVETOKENSSUPPLIED RequestFailReason = "INSUFFICIENT_NATIVE_TOKENS_SUPPLIED"
+	RequestFailReasonINSUFFICIENTPOOLLIQUIDITY        RequestFailReason = "INSUFFICIENT_POOL_LIQUIDITY"
+	RequestFailReasonINVALIDGASPRICE                  RequestFailReason = "INVALID_GAS_PRICE"
+	RequestFailReasonINVALIDNONCE                     RequestFailReason = "INVALID_NONCE"
+	RequestFailReasonINVALIDSENDER                    RequestFailReason = "INVALID_SENDER"
+	RequestFailReasonINVALIDSIGNATURE                 RequestFailReason = "INVALID_SIGNATURE"
+	RequestFailReasonINVALIDSIGNER                    RequestFailReason = "INVALID_SIGNER"
+	RequestFailReasonJUPITERINVALIDTOKENACCOUNT       RequestFailReason = "JUPITER_INVALID_TOKEN_ACCOUNT"
+	RequestFailReasonMANUALADMINREFUND                RequestFailReason = "MANUAL_ADMIN_REFUND"
+	RequestFailReasonMINTNOTACTIVE                    RequestFailReason = "MINT_NOT_ACTIVE"
+	RequestFailReasonMINTQUANTITYEXCEEDSMAXPERWALLET  RequestFailReason = "MINT_QUANTITY_EXCEEDS_MAX_PER_WALLET"
+	RequestFailReasonMINTQUANTITYEXCEEDSMAXSUPPLY     RequestFailReason = "MINT_QUANTITY_EXCEEDS_MAX_SUPPLY"
+	RequestFailReasonMISSINGREVERTDATA                RequestFailReason = "MISSING_REVERT_DATA"
+	RequestFailReasonNA                               RequestFailReason = "N/A"
+	RequestFailReasonNEGATIVENEWAMOUNTAFTERFEES       RequestFailReason = "NEGATIVE_NEW_AMOUNT_AFTER_FEES"
+	RequestFailReasonNEWCALLDATAINCLUDESHIGHERRENTFEE RequestFailReason = "NEW_CALLDATA_INCLUDES_HIGHER_RENT_FEE"
+	RequestFailReasonNOINTERNALSWAPROUTESFOUND        RequestFailReason = "NO_INTERNAL_SWAP_ROUTES_FOUND"
+	RequestFailReasonNOQUOTES                         RequestFailReason = "NO_QUOTES"
+	RequestFailReasonORDERALREADYFILLED               RequestFailReason = "ORDER_ALREADY_FILLED"
+	RequestFailReasonORDEREXPIRED                     RequestFailReason = "ORDER_EXPIRED"
+	RequestFailReasonORDERISCANCELLED                 RequestFailReason = "ORDER_IS_CANCELLED"
+	RequestFailReasonORIGINCURRENCYMISMATCH           RequestFailReason = "ORIGIN_CURRENCY_MISMATCH"
+	RequestFailReasonORPHANEDDEPOSITREFUND            RequestFailReason = "ORPHANED_DEPOSIT_REFUND"
+	RequestFailReasonPROTOCOLDEADLINEEXPIRED          RequestFailReason = "PROTOCOL_DEADLINE_EXPIRED"
+	RequestFailReasonQUOTEDGASLIMITEXCEEDED           RequestFailReason = "QUOTED_GAS_LIMIT_EXCEEDED"
+	RequestFailReasonREVERSESWAPFAILED                RequestFailReason = "REVERSE_SWAP_FAILED"
+	RequestFailReasonSEAPORTINEXACTFRACTION           RequestFailReason = "SEAPORT_INEXACT_FRACTION"
+	RequestFailReasonSEAPORTINVALIDFULFILLER          RequestFailReason = "SEAPORT_INVALID_FULFILLER"
+	RequestFailReasonSIGNATUREEXPIRED                 RequestFailReason = "SIGNATURE_EXPIRED"
+	RequestFailReasonSLIPPAGE                         RequestFailReason = "SLIPPAGE"
+	RequestFailReasonSOLVERBALANCETOOLOW              RequestFailReason = "SOLVER_BALANCE_TOO_LOW"
+	RequestFailReasonSOLVERCAPACITYEXCEEDED           RequestFailReason = "SOLVER_CAPACITY_EXCEEDED"
+	RequestFailReasonSPONSORBALANCETOOLOW             RequestFailReason = "SPONSOR_BALANCE_TOO_LOW"
+	RequestFailReasonSWAPIMPACTTOOHIGH                RequestFailReason = "SWAP_IMPACT_TOO_HIGH"
+	RequestFailReasonSWAPUSESTOOMUCHGAS               RequestFailReason = "SWAP_USES_TOO_MUCH_GAS"
+	RequestFailReasonTOKENNOTTRANSFERABLE             RequestFailReason = "TOKEN_NOT_TRANSFERABLE"
+	RequestFailReasonTOOLITTLERECEIVED                RequestFailReason = "TOO_LITTLE_RECEIVED"
+	RequestFailReasonTRANSACTIONNOTINCLUDED           RequestFailReason = "TRANSACTION_NOT_INCLUDED"
+	RequestFailReasonTRANSACTIONREVERTED              RequestFailReason = "TRANSACTION_REVERTED"
+	RequestFailReasonTRANSACTIONSUBMISSIONFAILED      RequestFailReason = "TRANSACTION_SUBMISSION_FAILED"
+	RequestFailReasonTRANSACTIONTOOLARGE              RequestFailReason = "TRANSACTION_TOO_LARGE"
+	RequestFailReasonTRANSFERAMOUNTEXCEEDSALLOWANCE   RequestFailReason = "TRANSFER_AMOUNT_EXCEEDS_ALLOWANCE"
+	RequestFailReasonTRANSFERAMOUNTEXCEEDSBALANCE     RequestFailReason = "TRANSFER_AMOUNT_EXCEEDS_BALANCE"
+	RequestFailReasonTRANSFERFAILED                   RequestFailReason = "TRANSFER_FAILED"
+	RequestFailReasonTRANSFERFROMFAILED               RequestFailReason = "TRANSFER_FROM_FAILED"
+	RequestFailReasonTTLEXPIRED                       RequestFailReason = "TTL_EXPIRED"
+	RequestFailReasonUNKNOWN                          RequestFailReason = "UNKNOWN"
+	RequestFailReasonZEROSELLAMOUNT                   RequestFailReason = "ZERO_SELL_AMOUNT"
+)
+
+// Valid indicates whether the value is a known member of the RequestFailReason enum.
+func (e RequestFailReason) Valid() bool {
+	switch e {
+	case RequestFailReasonACCOUNTABSTRACTIONGASLIMIT:
+		return true
+	case RequestFailReasonACCOUNTABSTRACTIONINVALIDNONCE:
+		return true
+	case RequestFailReasonACCOUNTABSTRACTIONSIGNATUREERROR:
+		return true
+	case RequestFailReasonAMOUNTTOOLOWTOREFUND:
+		return true
+	case RequestFailReasonBLOCKEDWALLET:
+		return true
+	case RequestFailReasonCONTRACTPAUSED:
+		return true
+	case RequestFailReasonDEPOSITADDRESSMISMATCH:
+		return true
+	case RequestFailReasonDEPOSITCHAINMISMATCH:
+		return true
+	case RequestFailReasonDEPOSITCONFIRMATIONTIMEOUT:
+		return true
+	case RequestFailReasonDEPOSITEDAMOUNTTOOLOWTOFILL:
+		return true
+	case RequestFailReasonDEPOSITREORGED:
+		return true
+	case RequestFailReasonDESTINATIONTOKENTRANSFERREJECTED:
+		return true
+	case RequestFailReasonDOUBLESPEND:
+		return true
+	case RequestFailReasonERC1155TOOMANYREQUESTED:
+		return true
+	case RequestFailReasonEXECUTIONREVERTED:
+		return true
+	case RequestFailReasonFLUIDDEXERROR:
+		return true
+	case RequestFailReasonGASLESSPERMITBALANCETOOLOW:
+		return true
+	case RequestFailReasonGENERATESWAPFAILED:
+		return true
+	case RequestFailReasonINCORRECTDEPOSITCURRENCY:
+		return true
+	case RequestFailReasonINCORRECTPAYMENT:
+		return true
+	case RequestFailReasonINSUFFICIENTFUNDSFORRENT:
+		return true
+	case RequestFailReasonINSUFFICIENTNATIVETOKENSSUPPLIED:
+		return true
+	case RequestFailReasonINSUFFICIENTPOOLLIQUIDITY:
+		return true
+	case RequestFailReasonINVALIDGASPRICE:
+		return true
+	case RequestFailReasonINVALIDNONCE:
+		return true
+	case RequestFailReasonINVALIDSENDER:
+		return true
+	case RequestFailReasonINVALIDSIGNATURE:
+		return true
+	case RequestFailReasonINVALIDSIGNER:
+		return true
+	case RequestFailReasonJUPITERINVALIDTOKENACCOUNT:
+		return true
+	case RequestFailReasonMANUALADMINREFUND:
+		return true
+	case RequestFailReasonMINTNOTACTIVE:
+		return true
+	case RequestFailReasonMINTQUANTITYEXCEEDSMAXPERWALLET:
+		return true
+	case RequestFailReasonMINTQUANTITYEXCEEDSMAXSUPPLY:
+		return true
+	case RequestFailReasonMISSINGREVERTDATA:
+		return true
+	case RequestFailReasonNA:
+		return true
+	case RequestFailReasonNEGATIVENEWAMOUNTAFTERFEES:
+		return true
+	case RequestFailReasonNEWCALLDATAINCLUDESHIGHERRENTFEE:
+		return true
+	case RequestFailReasonNOINTERNALSWAPROUTESFOUND:
+		return true
+	case RequestFailReasonNOQUOTES:
+		return true
+	case RequestFailReasonORDERALREADYFILLED:
+		return true
+	case RequestFailReasonORDEREXPIRED:
+		return true
+	case RequestFailReasonORDERISCANCELLED:
+		return true
+	case RequestFailReasonORIGINCURRENCYMISMATCH:
+		return true
+	case RequestFailReasonORPHANEDDEPOSITREFUND:
+		return true
+	case RequestFailReasonPROTOCOLDEADLINEEXPIRED:
+		return true
+	case RequestFailReasonQUOTEDGASLIMITEXCEEDED:
+		return true
+	case RequestFailReasonREVERSESWAPFAILED:
+		return true
+	case RequestFailReasonSEAPORTINEXACTFRACTION:
+		return true
+	case RequestFailReasonSEAPORTINVALIDFULFILLER:
+		return true
+	case RequestFailReasonSIGNATUREEXPIRED:
+		return true
+	case RequestFailReasonSLIPPAGE:
+		return true
+	case RequestFailReasonSOLVERBALANCETOOLOW:
+		return true
+	case RequestFailReasonSOLVERCAPACITYEXCEEDED:
+		return true
+	case RequestFailReasonSPONSORBALANCETOOLOW:
+		return true
+	case RequestFailReasonSWAPIMPACTTOOHIGH:
+		return true
+	case RequestFailReasonSWAPUSESTOOMUCHGAS:
+		return true
+	case RequestFailReasonTOKENNOTTRANSFERABLE:
+		return true
+	case RequestFailReasonTOOLITTLERECEIVED:
+		return true
+	case RequestFailReasonTRANSACTIONNOTINCLUDED:
+		return true
+	case RequestFailReasonTRANSACTIONREVERTED:
+		return true
+	case RequestFailReasonTRANSACTIONSUBMISSIONFAILED:
+		return true
+	case RequestFailReasonTRANSACTIONTOOLARGE:
+		return true
+	case RequestFailReasonTRANSFERAMOUNTEXCEEDSALLOWANCE:
+		return true
+	case RequestFailReasonTRANSFERAMOUNTEXCEEDSBALANCE:
+		return true
+	case RequestFailReasonTRANSFERFAILED:
+		return true
+	case RequestFailReasonTRANSFERFROMFAILED:
+		return true
+	case RequestFailReasonTTLEXPIRED:
+		return true
+	case RequestFailReasonUNKNOWN:
+		return true
+	case RequestFailReasonZEROSELLAMOUNT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RequestFeature.
+const (
+	RequestFeatureAppFees          RequestFeature = "app_fees"
+	RequestFeatureDepositAddress   RequestFeature = "deposit_address"
+	RequestFeatureFastFill         RequestFeature = "fast_fill"
+	RequestFeatureFixedRate        RequestFeature = "fixed_rate"
+	RequestFeatureGasTopUp         RequestFeature = "gas_top_up"
+	RequestFeatureGaslessExecution RequestFeature = "gasless_execution"
+	RequestFeatureGaslessSwap      RequestFeature = "gasless_swap"
+)
+
+// Valid indicates whether the value is a known member of the RequestFeature enum.
+func (e RequestFeature) Valid() bool {
+	switch e {
+	case RequestFeatureAppFees:
+		return true
+	case RequestFeatureDepositAddress:
+		return true
+	case RequestFeatureFastFill:
+		return true
+	case RequestFeatureFixedRate:
+		return true
+	case RequestFeatureGasTopUp:
+		return true
+	case RequestFeatureGaslessExecution:
+		return true
+	case RequestFeatureGaslessSwap:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RequestFilterStatus.
 const (
 	RequestFilterStatusDepositing RequestFilterStatus = "depositing"
@@ -158,12 +410,40 @@ func (e RequestFilterStatus) Valid() bool {
 	}
 }
 
+// Defines values for RequestRefundFailReason.
+const (
+	RequestRefundFailReasonAMOUNTTOOLOWTOREFUND       RequestRefundFailReason = "AMOUNT_TOO_LOW_TO_REFUND"
+	RequestRefundFailReasonMANUALREFUNDREQUIRED       RequestRefundFailReason = "MANUAL_REFUND_REQUIRED"
+	RequestRefundFailReasonNEGATIVENEWAMOUNTAFTERFEES RequestRefundFailReason = "NEGATIVE_NEW_AMOUNT_AFTER_FEES"
+	RequestRefundFailReasonREFUNDRECIPIENTISVASP      RequestRefundFailReason = "REFUND_RECIPIENT_IS_VASP"
+	RequestRefundFailReasonSWAPCURRENCYNOTONORIGIN    RequestRefundFailReason = "SWAP_CURRENCY_NOT_ON_ORIGIN"
+)
+
+// Valid indicates whether the value is a known member of the RequestRefundFailReason enum.
+func (e RequestRefundFailReason) Valid() bool {
+	switch e {
+	case RequestRefundFailReasonAMOUNTTOOLOWTOREFUND:
+		return true
+	case RequestRefundFailReasonMANUALREFUNDREQUIRED:
+		return true
+	case RequestRefundFailReasonNEGATIVENEWAMOUNTAFTERFEES:
+		return true
+	case RequestRefundFailReasonREFUNDRECIPIENTISVASP:
+		return true
+	case RequestRefundFailReasonSWAPCURRENCYNOTONORIGIN:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RequestStatus.
 const (
 	RequestStatusDepositing RequestStatus = "depositing"
 	RequestStatusFailure    RequestStatus = "failure"
 	RequestStatusPending    RequestStatus = "pending"
 	RequestStatusRefund     RequestStatus = "refund"
+	RequestStatusSubmitted  RequestStatus = "submitted"
 	RequestStatusSuccess    RequestStatus = "success"
 	RequestStatusWaiting    RequestStatus = "waiting"
 )
@@ -179,6 +459,8 @@ func (e RequestStatus) Valid() bool {
 		return true
 	case RequestStatusRefund:
 		return true
+	case RequestStatusSubmitted:
+		return true
 	case RequestStatusSuccess:
 		return true
 	case RequestStatusWaiting:
@@ -188,18 +470,18 @@ func (e RequestStatus) Valid() bool {
 	}
 }
 
-// Defines values for RequestTransactionStatus.
+// Defines values for RequestV3TransactionStatus.
 const (
-	RequestTransactionStatusFailure RequestTransactionStatus = "failure"
-	RequestTransactionStatusSuccess RequestTransactionStatus = "success"
+	RequestV3TransactionStatusFailure RequestV3TransactionStatus = "failure"
+	RequestV3TransactionStatusSuccess RequestV3TransactionStatus = "success"
 )
 
-// Valid indicates whether the value is a known member of the RequestTransactionStatus enum.
-func (e RequestTransactionStatus) Valid() bool {
+// Valid indicates whether the value is a known member of the RequestV3TransactionStatus enum.
+func (e RequestV3TransactionStatus) Valid() bool {
 	switch e {
-	case RequestTransactionStatusFailure:
+	case RequestV3TransactionStatusFailure:
 		return true
-	case RequestTransactionStatusSuccess:
+	case RequestV3TransactionStatusSuccess:
 		return true
 	default:
 		return false
@@ -237,7 +519,9 @@ func (e RevertDetailsType) Valid() bool {
 const (
 	SponsoredFeeComponentApp       SponsoredFeeComponent = "app"
 	SponsoredFeeComponentExecution SponsoredFeeComponent = "execution"
+	SponsoredFeeComponentPlatform  SponsoredFeeComponent = "platform"
 	SponsoredFeeComponentRelay     SponsoredFeeComponent = "relay"
+	SponsoredFeeComponentRent      SponsoredFeeComponent = "rent"
 	SponsoredFeeComponentSwap      SponsoredFeeComponent = "swap"
 )
 
@@ -248,7 +532,11 @@ func (e SponsoredFeeComponent) Valid() bool {
 		return true
 	case SponsoredFeeComponentExecution:
 		return true
+	case SponsoredFeeComponentPlatform:
+		return true
 	case SponsoredFeeComponentRelay:
+		return true
+	case SponsoredFeeComponentRent:
 		return true
 	case SponsoredFeeComponentSwap:
 		return true
@@ -365,36 +653,39 @@ func (e VMType) Valid() bool {
 	}
 }
 
-// Defines values for GetRequestsV2ParamsSortBy.
+// Defines values for GetRequestsV3ParamsSortBy.
 const (
-	GetRequestsV2ParamsSortByCreatedAt GetRequestsV2ParamsSortBy = "createdAt"
-	GetRequestsV2ParamsSortByUpdatedAt GetRequestsV2ParamsSortBy = "updatedAt"
+	GetRequestsV3ParamsSortByAmountUSD GetRequestsV3ParamsSortBy = "amountUsd"
+	GetRequestsV3ParamsSortByCreatedAt GetRequestsV3ParamsSortBy = "createdAt"
+	GetRequestsV3ParamsSortByUpdatedAt GetRequestsV3ParamsSortBy = "updatedAt"
 )
 
-// Valid indicates whether the value is a known member of the GetRequestsV2ParamsSortBy enum.
-func (e GetRequestsV2ParamsSortBy) Valid() bool {
+// Valid indicates whether the value is a known member of the GetRequestsV3ParamsSortBy enum.
+func (e GetRequestsV3ParamsSortBy) Valid() bool {
 	switch e {
-	case GetRequestsV2ParamsSortByCreatedAt:
+	case GetRequestsV3ParamsSortByAmountUSD:
 		return true
-	case GetRequestsV2ParamsSortByUpdatedAt:
+	case GetRequestsV3ParamsSortByCreatedAt:
+		return true
+	case GetRequestsV3ParamsSortByUpdatedAt:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for GetRequestsV2ParamsSortDirection.
+// Defines values for GetRequestsV3ParamsSortDirection.
 const (
-	GetRequestsV2ParamsSortDirectionAsc  GetRequestsV2ParamsSortDirection = "asc"
-	GetRequestsV2ParamsSortDirectionDesc GetRequestsV2ParamsSortDirection = "desc"
+	GetRequestsV3ParamsSortDirectionAsc  GetRequestsV3ParamsSortDirection = "asc"
+	GetRequestsV3ParamsSortDirectionDesc GetRequestsV3ParamsSortDirection = "desc"
 )
 
-// Valid indicates whether the value is a known member of the GetRequestsV2ParamsSortDirection enum.
-func (e GetRequestsV2ParamsSortDirection) Valid() bool {
+// Valid indicates whether the value is a known member of the GetRequestsV3ParamsSortDirection enum.
+func (e GetRequestsV3ParamsSortDirection) Valid() bool {
 	switch e {
-	case GetRequestsV2ParamsSortDirectionAsc:
+	case GetRequestsV3ParamsSortDirectionAsc:
 		return true
-	case GetRequestsV2ParamsSortDirectionDesc:
+	case GetRequestsV3ParamsSortDirectionDesc:
 		return true
 	default:
 		return false
@@ -667,15 +958,16 @@ type CurrencyListItem struct {
 
 // DepositAddress defines model for DepositAddress.
 type DepositAddress struct {
-	Address              *string                           `json:"address,omitempty"`
-	DepositAddressType   *DepositAddressDepositAddressType `json:"depositAddressType,omitempty"`
-	DepositTxHash        *string                           `json:"depositTxHash,omitempty"`
-	Depositor            *string                           `json:"depositor,omitempty"`
-	AdditionalProperties map[string]interface{}            `json:"-"`
+	Address              *string                `json:"address,omitempty"`
+	DepositTxHash        *string                `json:"depositTxHash,omitempty"`
+	Depositor            *string                `json:"depositor,omitempty"`
+	RecoveryAddress      *string                `json:"recoveryAddress,omitempty"`
+	Type                 *DepositAddressType    `json:"type,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// DepositAddressDepositAddressType defines model for DepositAddress.DepositAddressType.
-type DepositAddressDepositAddressType string
+// DepositAddressType defines model for DepositAddress.Type.
+type DepositAddressType string
 
 // DepositAddressReindexRequest defines model for DepositAddressReindexRequest.
 type DepositAddressReindexRequest struct {
@@ -819,6 +1111,7 @@ type FeeBreakdown struct {
 // FeeSponsorship defines model for FeeSponsorship.
 type FeeSponsorship struct {
 	Actual               *FeeSponsorshipPhase   `json:"actual,omitempty"`
+	Currency             *Currency              `json:"currency,omitempty"`
 	Quoted               *FeeSponsorshipPhase   `json:"quoted,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
@@ -854,9 +1147,11 @@ type IntentStatusResponseStatus string
 type IntentStatusV3Response struct {
 	DestinationChainID   *float32                      `json:"destinationChainId,omitempty"`
 	Details              *string                       `json:"details,omitempty"`
+	FailReason           *RequestFailReason            `json:"failReason,omitempty"`
 	InTxHashes           []string                      `json:"inTxHashes,omitempty"`
 	OriginChainID        *float32                      `json:"originChainId,omitempty"`
 	QuoteCreatedAt       *float32                      `json:"quoteCreatedAt,omitempty"`
+	RefundFailReason     *RequestRefundFailReason      `json:"refundFailReason,omitempty"`
 	Status               *IntentStatusV3ResponseStatus `json:"status,omitempty"`
 	TxHashes             []string                      `json:"txHashes,omitempty"`
 	UpdatedAt            *float32                      `json:"updatedAt,omitempty"`
@@ -1081,87 +1376,174 @@ type QuoteResponse_Breakdown_Item struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// RelayRequest defines model for RelayRequest.
-type RelayRequest struct {
-	CreatedAt      *string         `json:"createdAt,omitempty"`
-	Data           *RequestData    `json:"data,omitempty"`
-	DepositAddress *DepositAddress `json:"depositAddress,omitempty"`
+// RelayRequestV3 defines model for RelayRequestV3.
+type RelayRequestV3 struct {
+	CreatedAt      *string          `json:"createdAt,omitempty"`
+	Data           *RequestV3Data   `json:"data,omitempty"`
+	DepositAddress *DepositAddress  `json:"depositAddress,omitempty"`
+	Features       []RequestFeature `json:"features,omitempty"`
 
 	// ID Relay requestId.
-	ID                   *string                `json:"id,omitempty"`
-	Recipient            *string                `json:"recipient,omitempty"`
-	Status               *RequestStatus         `json:"status,omitempty"`
-	UpdatedAt            *string                `json:"updatedAt,omitempty"`
-	User                 *string                `json:"user,omitempty"`
-	AdditionalProperties map[string]interface{} `json:"-"`
+	ID                    *string                `json:"id,omitempty"`
+	Protocol              map[string]interface{} `json:"protocol,omitempty"`
+	Recipient             *string                `json:"recipient,omitempty"`
+	RefundTo              *string                `json:"refundTo,omitempty"`
+	RequestType           *string                `json:"requestType,omitempty"`
+	Sender                *string                `json:"sender,omitempty"`
+	Status                *RequestStatus         `json:"status,omitempty"`
+	SupersededByRequestID *string                `json:"supersededByRequestId,omitempty"`
+	UpdatedAt             *string                `json:"updatedAt,omitempty"`
+	User                  *string                `json:"user,omitempty"`
+	AdditionalProperties  map[string]interface{} `json:"-"`
 }
 
-// RequestData defines model for RequestData.
-type RequestData struct {
-	AppFeeCurrencyObject *Currency                `json:"appFeeCurrencyObject,omitempty"`
-	AppFees              []map[string]interface{} `json:"appFees,omitempty"`
-	Currency             *string                  `json:"currency,omitempty"`
-	CurrencyObject       *Currency                `json:"currencyObject,omitempty"`
-	ExpandedPriceImpact  map[string]interface{}   `json:"expandedPriceImpact,omitempty"`
-	FailReason           *string                  `json:"failReason,omitempty"`
-	FailedCallData       *TransactionCall         `json:"failedCallData,omitempty"`
-	FailedTxBlockNumber  *float32                 `json:"failedTxBlockNumber,omitempty"`
-	FailedTxHash         *string                  `json:"failedTxHash,omitempty"`
-	FeeCurrency          *string                  `json:"feeCurrency,omitempty"`
-	FeeCurrencyObject    *Currency                `json:"feeCurrencyObject,omitempty"`
-	FeeSponsorship       *FeeSponsorship          `json:"feeSponsorship,omitempty"`
-	Fees                 map[string]string        `json:"fees,omitempty"`
-	FeesUSD              map[string]string        `json:"feesUsd,omitempty"`
-	InTxs                []RequestTransaction     `json:"inTxs,omitempty"`
+// RequestFailReason defines model for RequestFailReason.
+type RequestFailReason string
 
-	// Metadata Summary of the swap or bridge action.
-	Metadata              *QuoteDetails            `json:"metadata,omitempty"`
-	OutTxs                []RequestTransaction     `json:"outTxs,omitempty"`
-	PaidAppFees           []map[string]interface{} `json:"paidAppFees,omitempty"`
-	PlatformFee           map[string]interface{}   `json:"platformFee,omitempty"`
-	Price                 *string                  `json:"price,omitempty"`
-	RefundCurrencyData    *CurrencyAmount          `json:"refundCurrencyData,omitempty"`
-	RefundFailReason      *string                  `json:"refundFailReason,omitempty"`
-	SlippageTolerance     *string                  `json:"slippageTolerance,omitempty"`
-	SubsidizedFee         map[string]interface{}   `json:"subsidizedFee,omitempty"`
-	SubsidizedRequest     *bool                    `json:"subsidizedRequest,omitempty"`
-	TimeEstimate          *float32                 `json:"timeEstimate,omitempty"`
-	TriggeredByFastFill   *bool                    `json:"triggeredByFastFill,omitempty"`
-	UsesExternalLiquidity *bool                    `json:"usesExternalLiquidity,omitempty"`
-	AdditionalProperties  map[string]interface{}   `json:"-"`
-}
+// RequestFeature defines model for RequestFeature.
+type RequestFeature string
 
 // RequestFilterStatus defines model for RequestFilterStatus.
 type RequestFilterStatus string
 
+// RequestRefundFailReason defines model for RequestRefundFailReason.
+type RequestRefundFailReason string
+
 // RequestStatus defines model for RequestStatus.
 type RequestStatus string
 
-// RequestTransaction defines model for RequestTransaction.
-type RequestTransaction struct {
+// RequestV3AppFee defines model for RequestV3AppFee.
+type RequestV3AppFee struct {
+	Amount               *string                `json:"amount,omitempty"`
+	AmountFormatted      *string                `json:"amountFormatted,omitempty"`
+	AmountUSD            *string                `json:"amountUsd,omitempty"`
+	Bps                  *string                `json:"bps,omitempty"`
+	Recipient            *string                `json:"recipient,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// RequestV3AppFees defines model for RequestV3AppFees.
+type RequestV3AppFees struct {
+	Actual               []RequestV3AppFee      `json:"actual,omitempty"`
+	Currency             *Currency              `json:"currency,omitempty"`
+	Quoted               []RequestV3AppFee      `json:"quoted,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// RequestV3Data defines model for RequestV3Data.
+type RequestV3Data struct {
+	APIKeyName            *string                    `json:"apiKeyName,omitempty"`
+	AppFees               *RequestV3AppFees          `json:"appFees,omitempty"`
+	ExternalMetadata      *RequestV3ExternalMetadata `json:"externalMetadata,omitempty"`
+	FailReason            *RequestFailReason         `json:"failReason,omitempty"`
+	FailedCallData        *TransactionCall           `json:"failedCallData,omitempty"`
+	FailedTxBlockNumber   *float32                   `json:"failedTxBlockNumber,omitempty"`
+	FailedTxHash          *string                    `json:"failedTxHash,omitempty"`
+	FeeSponsorship        *FeeSponsorship            `json:"feeSponsorship,omitempty"`
+	Fees                  *RequestV3Fees             `json:"fees,omitempty"`
+	InTxs                 []RequestV3Transaction     `json:"inTxs,omitempty"`
+	OutTxs                []RequestV3Transaction     `json:"outTxs,omitempty"`
+	PlatformFee           map[string]interface{}     `json:"platformFee,omitempty"`
+	QuoteOraclePrice      map[string]interface{}     `json:"quoteOraclePrice,omitempty"`
+	Referrer              *string                    `json:"referrer,omitempty"`
+	RefundCurrencyData    *CurrencyAmount            `json:"refundCurrencyData,omitempty"`
+	RefundFailReason      *RequestRefundFailReason   `json:"refundFailReason,omitempty"`
+	Route                 *RequestV3Route            `json:"route,omitempty"`
+	SlippageTolerance     *string                    `json:"slippageTolerance,omitempty"`
+	TimeEstimate          *float32                   `json:"timeEstimate,omitempty"`
+	TriggeredByFastFill   *bool                      `json:"triggeredByFastFill,omitempty"`
+	UsesExternalLiquidity *bool                      `json:"usesExternalLiquidity,omitempty"`
+	AdditionalProperties  map[string]interface{}     `json:"-"`
+}
+
+// RequestV3ExternalMetadata defines model for RequestV3ExternalMetadata.
+type RequestV3ExternalMetadata struct {
+	MoonpayID            *string                `json:"moonpayId,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// RequestV3FeeAmount defines model for RequestV3FeeAmount.
+type RequestV3FeeAmount struct {
+	Amount               *string                `json:"amount,omitempty"`
+	AmountFormatted      *string                `json:"amountFormatted,omitempty"`
+	USD                  *string                `json:"usd,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// RequestV3Fees defines model for RequestV3Fees.
+type RequestV3Fees struct {
+	Actual               *RequestV3FeesPhase    `json:"actual,omitempty"`
+	Currency             *Currency              `json:"currency,omitempty"`
+	Quoted               *RequestV3FeesPhase    `json:"quoted,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// RequestV3FeesPhase defines model for RequestV3FeesPhase.
+type RequestV3FeesPhase struct {
+	App                  *RequestV3FeeAmount    `json:"app,omitempty"`
+	Execution            *RequestV3FeeAmount    `json:"execution,omitempty"`
+	Platform             *RequestV3FeeAmount    `json:"platform,omitempty"`
+	Sponsored            *RequestV3FeeAmount    `json:"sponsored,omitempty"`
+	Swap                 *RequestV3FeeAmount    `json:"swap,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// RequestV3Route defines model for RequestV3Route.
+type RequestV3Route struct {
+	Actual                         *RequestV3RoutePhase   `json:"actual,omitempty"`
+	IncludedDestinationSwapSources []string               `json:"includedDestinationSwapSources,omitempty"`
+	IncludedOriginSwapSources      []string               `json:"includedOriginSwapSources,omitempty"`
+	IncludedSwapSources            []string               `json:"includedSwapSources,omitempty"`
+	Quoted                         *RequestV3RoutePhase   `json:"quoted,omitempty"`
+	AdditionalProperties           map[string]interface{} `json:"-"`
+}
+
+// RequestV3RouteLeg defines model for RequestV3RouteLeg.
+type RequestV3RouteLeg struct {
+	CurrencyGasTopup     *CurrencyAmount        `json:"currencyGasTopup,omitempty"`
+	InputCurrency        *CurrencyAmount        `json:"inputCurrency,omitempty"`
+	OutputCurrency       *CurrencyAmount        `json:"outputCurrency,omitempty"`
+	Router               *string                `json:"router,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// RequestV3RoutePhase defines model for RequestV3RoutePhase.
+type RequestV3RoutePhase struct {
+	Destination          *RequestV3RouteLeg     `json:"destination,omitempty"`
+	Origin               *RequestV3RouteLeg     `json:"origin,omitempty"`
+	Rate                 *string                `json:"rate,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// RequestV3Transaction defines model for RequestV3Transaction.
+type RequestV3Transaction struct {
 	Block   *float32 `json:"block,omitempty"`
 	ChainID *float32 `json:"chainId,omitempty"`
 
 	// Data Chain-specific transaction payload.
-	Data interface{} `json:"data,omitempty"`
-	Fee  *string     `json:"fee,omitempty"`
-	Hash *string     `json:"hash,omitempty"`
+	Data   interface{} `json:"data,omitempty"`
+	Fee    *string     `json:"fee,omitempty"`
+	FeeUSD *string     `json:"feeUsd,omitempty"`
 
 	// StateChanges Chain-specific state changes.
-	StateChanges         interface{}               `json:"stateChanges,omitempty"`
-	Status               *RequestTransactionStatus `json:"status,omitempty"`
-	Timestamp            *float32                  `json:"timestamp,omitempty"`
-	Type                 *string                   `json:"type,omitempty"`
-	AdditionalProperties map[string]interface{}    `json:"-"`
+	StateChanges         interface{}                 `json:"stateChanges,omitempty"`
+	Status               *RequestV3TransactionStatus `json:"status,omitempty"`
+	Timestamp            *float32                    `json:"timestamp,omitempty"`
+	TxHash               *string                     `json:"txHash,omitempty"`
+	Type                 *string                     `json:"type,omitempty"`
+	AdditionalProperties map[string]interface{}      `json:"-"`
 }
 
-// RequestTransactionStatus defines model for RequestTransaction.Status.
-type RequestTransactionStatus string
+// RequestV3TransactionStatus defines model for RequestV3Transaction.Status.
+type RequestV3TransactionStatus string
 
-// RequestsResponse defines model for RequestsResponse.
-type RequestsResponse struct {
-	Continuation         *string                `json:"continuation,omitempty"`
-	Requests             []RelayRequest         `json:"requests,omitempty"`
+// RequestsV3Response defines model for RequestsV3Response.
+type RequestsV3Response struct {
+	Continuation *string          `json:"continuation,omitempty"`
+	Requests     []RelayRequestV3 `json:"requests,omitempty"`
+
+	// Total Present only when includeTotal is true.
+	Total                *float32               `json:"total,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
@@ -1373,28 +1755,22 @@ type GetIntentStatusV3Params struct {
 	RequestID string `form:"requestId" json:"requestId"`
 }
 
-// GetRequestsV2Params defines parameters for GetRequestsV2.
-type GetRequestsV2Params struct {
+// GetRequestsV3Params defines parameters for GetRequestsV3.
+type GetRequestsV3Params struct {
 	// Limit Maximum number of requests to return per page.
 	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Continuation Pagination cursor returned by a previous response.
 	Continuation *string `form:"continuation,omitempty" json:"continuation,omitempty"`
 
-	// User Filter requests where this address is the sender or recipient.
+	// IncludeTotal Include the exact total number of matching requests. This adds latency.
+	IncludeTotal *bool `form:"includeTotal,omitempty" json:"includeTotal,omitempty"`
+
+	// User Filter requests where this address is the sender or deposit-address depositor.
 	User *string `form:"user,omitempty" json:"user,omitempty"`
 
-	// Hash Filter requests by an origin or destination transaction hash.
-	Hash *string `form:"hash,omitempty" json:"hash,omitempty"`
-
-	// OriginChainID Filter requests where this is the origin chain.
-	OriginChainID *float32 `form:"originChainId,omitempty" json:"originChainId,omitempty"`
-
-	// DestinationChainID Filter requests where this is the destination chain.
-	DestinationChainID *float32 `form:"destinationChainId,omitempty" json:"destinationChainId,omitempty"`
-
-	// PrivateChainsToInclude Comma-separated list of private chain UUIDs to include.
-	PrivateChainsToInclude *string `form:"privateChainsToInclude,omitempty" json:"privateChainsToInclude,omitempty"`
+	// Term Search request IDs, wallets, deposit addresses, and transaction hashes.
+	Term *string `form:"term,omitempty" json:"term,omitempty"`
 
 	// ID Filter by Relay requestId.
 	ID *string `form:"id,omitempty" json:"id,omitempty"`
@@ -1402,8 +1778,62 @@ type GetRequestsV2Params struct {
 	// OrderID Filter by protocol-level orderId.
 	OrderID *string `form:"orderId,omitempty" json:"orderId,omitempty"`
 
-	// IncludeOrderData Include the raw orderData blob in each request.
-	IncludeOrderData *bool `form:"includeOrderData,omitempty" json:"includeOrderData,omitempty"`
+	// DepositTxHash Filter by deposit transaction hash.
+	DepositTxHash *string `form:"depositTxHash,omitempty" json:"depositTxHash,omitempty"`
+
+	// FillTxHash Filter by fill transaction hash.
+	FillTxHash *string `form:"fillTxHash,omitempty" json:"fillTxHash,omitempty"`
+
+	// RefundTxHash Filter by refund transaction hash.
+	RefundTxHash *string `form:"refundTxHash,omitempty" json:"refundTxHash,omitempty"`
+
+	// OriginChainID Filter requests where this is the origin chain.
+	OriginChainID *float32 `form:"originChainId,omitempty" json:"originChainId,omitempty"`
+
+	// DestinationChainID Filter requests where this is the destination chain.
+	DestinationChainID *float32 `form:"destinationChainId,omitempty" json:"destinationChainId,omitempty"`
+
+	// ChainID Filter requests for a chain in either direction.
+	ChainID *float32 `form:"chainId,omitempty" json:"chainId,omitempty"`
+
+	// PrivateChainsToInclude Comma-separated list of private chain UUIDs to include.
+	PrivateChainsToInclude *string `form:"privateChainsToInclude,omitempty" json:"privateChainsToInclude,omitempty"`
+
+	// DepositAddress Filter by deposit address.
+	DepositAddress *string `form:"depositAddress,omitempty" json:"depositAddress,omitempty"`
+
+	// Recipient Filter by recipient address.
+	Recipient *string `form:"recipient,omitempty" json:"recipient,omitempty"`
+
+	// Status Filter requests by status.
+	Status *RequestFilterStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// FailReason Filter requests by execution failure reason.
+	FailReason *RequestFailReason `form:"failReason,omitempty" json:"failReason,omitempty"`
+
+	// RefundFailReason Filter requests by refund failure reason.
+	RefundFailReason *RequestRefundFailReason `form:"refundFailReason,omitempty" json:"refundFailReason,omitempty"`
+
+	// APIKey Filter by one API key or a comma-separated list of API keys.
+	APIKey *string `form:"apiKey,omitempty" json:"apiKey,omitempty"`
+
+	// RequestType Filter by request type, case-insensitively.
+	RequestType *string `form:"requestType,omitempty" json:"requestType,omitempty"`
+
+	// Referrer Exact referrer filter. Must be paired with apiKey owned by the authenticating integrator.
+	Referrer           *string  `form:"referrer,omitempty" json:"referrer,omitempty"`
+	CurrencyInChainID  *float32 `form:"currencyInChainId,omitempty" json:"currencyInChainId,omitempty"`
+	CurrencyOutChainID *float32 `form:"currencyOutChainId,omitempty" json:"currencyOutChainId,omitempty"`
+	CurrencyInAddress  *string  `form:"currencyInAddress,omitempty" json:"currencyInAddress,omitempty"`
+	CurrencyOutAddress *string  `form:"currencyOutAddress,omitempty" json:"currencyOutAddress,omitempty"`
+	CurrencyInSymbol   *string  `form:"currencyInSymbol,omitempty" json:"currencyInSymbol,omitempty"`
+	CurrencyOutSymbol  *string  `form:"currencyOutSymbol,omitempty" json:"currencyOutSymbol,omitempty"`
+
+	// SortBy Field to sort by.
+	SortBy *GetRequestsV3ParamsSortBy `form:"sortBy,omitempty" json:"sortBy,omitempty"`
+
+	// SortDirection Sort direction.
+	SortDirection *GetRequestsV3ParamsSortDirection `form:"sortDirection,omitempty" json:"sortDirection,omitempty"`
 
 	// StartTimestamp Filter requests created at or after this Unix timestamp, in seconds.
 	StartTimestamp *float32 `form:"startTimestamp,omitempty" json:"startTimestamp,omitempty"`
@@ -1415,38 +1845,30 @@ type GetRequestsV2Params struct {
 	StartBlock *float32 `form:"startBlock,omitempty" json:"startBlock,omitempty"`
 
 	// EndBlock Filter requests by origin-chain block number, inclusive upper bound.
-	EndBlock *float32 `form:"endBlock,omitempty" json:"endBlock,omitempty"`
+	EndBlock            *float32 `form:"endBlock,omitempty" json:"endBlock,omitempty"`
+	AmountUSDMin        *float32 `form:"amountUsdMin,omitempty" json:"amountUsdMin,omitempty"`
+	AmountUSDMax        *float32 `form:"amountUsdMax,omitempty" json:"amountUsdMax,omitempty"`
+	AppFeesAmountUSDMin *float32 `form:"appFeesAmountUsdMin,omitempty" json:"appFeesAmountUsdMin,omitempty"`
+	AppFeesAmountUSDMax *float32 `form:"appFeesAmountUsdMax,omitempty" json:"appFeesAmountUsdMax,omitempty"`
+	FillTimeMin         *float32 `form:"fillTimeMin,omitempty" json:"fillTimeMin,omitempty"`
+	FillTimeMax         *float32 `form:"fillTimeMax,omitempty" json:"fillTimeMax,omitempty"`
 
-	// ChainID Get all requests for a single chain in either direction.
-	ChainID *string `form:"chainId,omitempty" json:"chainId,omitempty"`
+	// Features Comma-separated request feature flags.
+	Features                 *string `form:"features,omitempty" json:"features,omitempty"`
+	IncludeAuthenticatedData *bool   `form:"includeAuthenticatedData,omitempty" json:"includeAuthenticatedData,omitempty"`
 
-	// Referrer Filter by referrer supplied at quote time.
-	Referrer *string `form:"referrer,omitempty" json:"referrer,omitempty"`
-
-	// DepositAddress Filter by deposit address.
-	DepositAddress *string `form:"depositAddress,omitempty" json:"depositAddress,omitempty"`
-
-	// IncludeChildRequests Include child transactions linked to the original request.
+	// IncludeChildRequests When id is set, include child requests linked to that request.
 	IncludeChildRequests *bool `form:"includeChildRequests,omitempty" json:"includeChildRequests,omitempty"`
 
-	// Status Filter requests by status.
-	Status *RequestFilterStatus `form:"status,omitempty" json:"status,omitempty"`
-
-	// APIKey Filter requests by the API key that created them.
-	APIKey *string `form:"apiKey,omitempty" json:"apiKey,omitempty"`
-
-	// SortBy Field to sort by.
-	SortBy *GetRequestsV2ParamsSortBy `form:"sortBy,omitempty" json:"sortBy,omitempty"`
-
-	// SortDirection Sort direction.
-	SortDirection *GetRequestsV2ParamsSortDirection `form:"sortDirection,omitempty" json:"sortDirection,omitempty"`
+	// Filters JSON-encoded AND/OR filter groups, including not-prefixed and null-check keys.
+	Filters *string `form:"filters,omitempty" json:"filters,omitempty"`
 }
 
-// GetRequestsV2ParamsSortBy defines parameters for GetRequestsV2.
-type GetRequestsV2ParamsSortBy string
+// GetRequestsV3ParamsSortBy defines parameters for GetRequestsV3.
+type GetRequestsV3ParamsSortBy string
 
-// GetRequestsV2ParamsSortDirection defines parameters for GetRequestsV2.
-type GetRequestsV2ParamsSortDirection string
+// GetRequestsV3ParamsSortDirection defines parameters for GetRequestsV3.
+type GetRequestsV3ParamsSortDirection string
 
 // GetSwapSourcesParams defines parameters for GetSwapSources.
 type GetSwapSourcesParams struct {
@@ -4430,14 +4852,6 @@ func (a *DepositAddress) UnmarshalJSON(b []byte) error {
 		delete(object, "address")
 	}
 
-	if raw, found := object["depositAddressType"]; found {
-		err = json.Unmarshal(raw, &a.DepositAddressType)
-		if err != nil {
-			return fmt.Errorf("error reading 'depositAddressType': %w", err)
-		}
-		delete(object, "depositAddressType")
-	}
-
 	if raw, found := object["depositTxHash"]; found {
 		err = json.Unmarshal(raw, &a.DepositTxHash)
 		if err != nil {
@@ -4452,6 +4866,22 @@ func (a *DepositAddress) UnmarshalJSON(b []byte) error {
 			return fmt.Errorf("error reading 'depositor': %w", err)
 		}
 		delete(object, "depositor")
+	}
+
+	if raw, found := object["recoveryAddress"]; found {
+		err = json.Unmarshal(raw, &a.RecoveryAddress)
+		if err != nil {
+			return fmt.Errorf("error reading 'recoveryAddress': %w", err)
+		}
+		delete(object, "recoveryAddress")
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
 	}
 
 	if len(object) != 0 {
@@ -4480,13 +4910,6 @@ func (a DepositAddress) MarshalJSON() ([]byte, error) {
 		}
 	}
 
-	if a.DepositAddressType != nil {
-		object["depositAddressType"], err = json.Marshal(a.DepositAddressType)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'depositAddressType': %w", err)
-		}
-	}
-
 	if a.DepositTxHash != nil {
 		object["depositTxHash"], err = json.Marshal(a.DepositTxHash)
 		if err != nil {
@@ -4498,6 +4921,20 @@ func (a DepositAddress) MarshalJSON() ([]byte, error) {
 		object["depositor"], err = json.Marshal(a.Depositor)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'depositor': %w", err)
+		}
+	}
+
+	if a.RecoveryAddress != nil {
+		object["recoveryAddress"], err = json.Marshal(a.RecoveryAddress)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'recoveryAddress': %w", err)
+		}
+	}
+
+	if a.Type != nil {
+		object["type"], err = json.Marshal(a.Type)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'type': %w", err)
 		}
 	}
 
@@ -6025,6 +6462,14 @@ func (a *FeeSponsorship) UnmarshalJSON(b []byte) error {
 		delete(object, "actual")
 	}
 
+	if raw, found := object["currency"]; found {
+		err = json.Unmarshal(raw, &a.Currency)
+		if err != nil {
+			return fmt.Errorf("error reading 'currency': %w", err)
+		}
+		delete(object, "currency")
+	}
+
 	if raw, found := object["quoted"]; found {
 		err = json.Unmarshal(raw, &a.Quoted)
 		if err != nil {
@@ -6056,6 +6501,13 @@ func (a FeeSponsorship) MarshalJSON() ([]byte, error) {
 		object["actual"], err = json.Marshal(a.Actual)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'actual': %w", err)
+		}
+	}
+
+	if a.Currency != nil {
+		object["currency"], err = json.Marshal(a.Currency)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'currency': %w", err)
 		}
 	}
 
@@ -6432,6 +6884,14 @@ func (a *IntentStatusV3Response) UnmarshalJSON(b []byte) error {
 		delete(object, "details")
 	}
 
+	if raw, found := object["failReason"]; found {
+		err = json.Unmarshal(raw, &a.FailReason)
+		if err != nil {
+			return fmt.Errorf("error reading 'failReason': %w", err)
+		}
+		delete(object, "failReason")
+	}
+
 	if raw, found := object["inTxHashes"]; found {
 		err = json.Unmarshal(raw, &a.InTxHashes)
 		if err != nil {
@@ -6454,6 +6914,14 @@ func (a *IntentStatusV3Response) UnmarshalJSON(b []byte) error {
 			return fmt.Errorf("error reading 'quoteCreatedAt': %w", err)
 		}
 		delete(object, "quoteCreatedAt")
+	}
+
+	if raw, found := object["refundFailReason"]; found {
+		err = json.Unmarshal(raw, &a.RefundFailReason)
+		if err != nil {
+			return fmt.Errorf("error reading 'refundFailReason': %w", err)
+		}
+		delete(object, "refundFailReason")
 	}
 
 	if raw, found := object["status"]; found {
@@ -6513,6 +6981,13 @@ func (a IntentStatusV3Response) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.FailReason != nil {
+		object["failReason"], err = json.Marshal(a.FailReason)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'failReason': %w", err)
+		}
+	}
+
 	if a.InTxHashes != nil {
 		object["inTxHashes"], err = json.Marshal(a.InTxHashes)
 		if err != nil {
@@ -6531,6 +7006,13 @@ func (a IntentStatusV3Response) MarshalJSON() ([]byte, error) {
 		object["quoteCreatedAt"], err = json.Marshal(a.QuoteCreatedAt)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'quoteCreatedAt': %w", err)
+		}
+	}
+
+	if a.RefundFailReason != nil {
+		object["refundFailReason"], err = json.Marshal(a.RefundFailReason)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'refundFailReason': %w", err)
 		}
 	}
 
@@ -8687,25 +9169,25 @@ func (a QuoteResponse_Breakdown_Item) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for RelayRequest. Returns the specified
+// Getter for additional properties for RelayRequestV3. Returns the specified
 // element and whether it was found
-func (a RelayRequest) Get(fieldName string) (value interface{}, found bool) {
+func (a RelayRequestV3) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for RelayRequest
-func (a *RelayRequest) Set(fieldName string, value interface{}) {
+// Setter for additional properties for RelayRequestV3
+func (a *RelayRequestV3) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for RelayRequest to handle AdditionalProperties
-func (a *RelayRequest) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for RelayRequestV3 to handle AdditionalProperties
+func (a *RelayRequestV3) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -8736,12 +9218,28 @@ func (a *RelayRequest) UnmarshalJSON(b []byte) error {
 		delete(object, "depositAddress")
 	}
 
+	if raw, found := object["features"]; found {
+		err = json.Unmarshal(raw, &a.Features)
+		if err != nil {
+			return fmt.Errorf("error reading 'features': %w", err)
+		}
+		delete(object, "features")
+	}
+
 	if raw, found := object["id"]; found {
 		err = json.Unmarshal(raw, &a.ID)
 		if err != nil {
 			return fmt.Errorf("error reading 'id': %w", err)
 		}
 		delete(object, "id")
+	}
+
+	if raw, found := object["protocol"]; found {
+		err = json.Unmarshal(raw, &a.Protocol)
+		if err != nil {
+			return fmt.Errorf("error reading 'protocol': %w", err)
+		}
+		delete(object, "protocol")
 	}
 
 	if raw, found := object["recipient"]; found {
@@ -8752,12 +9250,44 @@ func (a *RelayRequest) UnmarshalJSON(b []byte) error {
 		delete(object, "recipient")
 	}
 
+	if raw, found := object["refundTo"]; found {
+		err = json.Unmarshal(raw, &a.RefundTo)
+		if err != nil {
+			return fmt.Errorf("error reading 'refundTo': %w", err)
+		}
+		delete(object, "refundTo")
+	}
+
+	if raw, found := object["requestType"]; found {
+		err = json.Unmarshal(raw, &a.RequestType)
+		if err != nil {
+			return fmt.Errorf("error reading 'requestType': %w", err)
+		}
+		delete(object, "requestType")
+	}
+
+	if raw, found := object["sender"]; found {
+		err = json.Unmarshal(raw, &a.Sender)
+		if err != nil {
+			return fmt.Errorf("error reading 'sender': %w", err)
+		}
+		delete(object, "sender")
+	}
+
 	if raw, found := object["status"]; found {
 		err = json.Unmarshal(raw, &a.Status)
 		if err != nil {
 			return fmt.Errorf("error reading 'status': %w", err)
 		}
 		delete(object, "status")
+	}
+
+	if raw, found := object["supersededByRequestId"]; found {
+		err = json.Unmarshal(raw, &a.SupersededByRequestID)
+		if err != nil {
+			return fmt.Errorf("error reading 'supersededByRequestId': %w", err)
+		}
+		delete(object, "supersededByRequestId")
 	}
 
 	if raw, found := object["updatedAt"]; found {
@@ -8790,8 +9320,8 @@ func (a *RelayRequest) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for RelayRequest to handle AdditionalProperties
-func (a RelayRequest) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for RelayRequestV3 to handle AdditionalProperties
+func (a RelayRequestV3) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -8816,10 +9346,24 @@ func (a RelayRequest) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.Features != nil {
+		object["features"], err = json.Marshal(a.Features)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'features': %w", err)
+		}
+	}
+
 	if a.ID != nil {
 		object["id"], err = json.Marshal(a.ID)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.Protocol != nil {
+		object["protocol"], err = json.Marshal(a.Protocol)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'protocol': %w", err)
 		}
 	}
 
@@ -8830,10 +9374,38 @@ func (a RelayRequest) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.RefundTo != nil {
+		object["refundTo"], err = json.Marshal(a.RefundTo)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'refundTo': %w", err)
+		}
+	}
+
+	if a.RequestType != nil {
+		object["requestType"], err = json.Marshal(a.RequestType)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'requestType': %w", err)
+		}
+	}
+
+	if a.Sender != nil {
+		object["sender"], err = json.Marshal(a.Sender)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'sender': %w", err)
+		}
+	}
+
 	if a.Status != nil {
 		object["status"], err = json.Marshal(a.Status)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'status': %w", err)
+		}
+	}
+
+	if a.SupersededByRequestID != nil {
+		object["supersededByRequestId"], err = json.Marshal(a.SupersededByRequestID)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'supersededByRequestId': %w", err)
 		}
 	}
 
@@ -8860,45 +9432,165 @@ func (a RelayRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for RequestData. Returns the specified
+// Getter for additional properties for RequestV3AppFee. Returns the specified
 // element and whether it was found
-func (a RequestData) Get(fieldName string) (value interface{}, found bool) {
+func (a RequestV3AppFee) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for RequestData
-func (a *RequestData) Set(fieldName string, value interface{}) {
+// Setter for additional properties for RequestV3AppFee
+func (a *RequestV3AppFee) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for RequestData to handle AdditionalProperties
-func (a *RequestData) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for RequestV3AppFee to handle AdditionalProperties
+func (a *RequestV3AppFee) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
 		return err
 	}
 
-	if raw, found := object["appFeeCurrencyObject"]; found {
-		err = json.Unmarshal(raw, &a.AppFeeCurrencyObject)
+	if raw, found := object["amount"]; found {
+		err = json.Unmarshal(raw, &a.Amount)
 		if err != nil {
-			return fmt.Errorf("error reading 'appFeeCurrencyObject': %w", err)
+			return fmt.Errorf("error reading 'amount': %w", err)
 		}
-		delete(object, "appFeeCurrencyObject")
+		delete(object, "amount")
 	}
 
-	if raw, found := object["appFees"]; found {
-		err = json.Unmarshal(raw, &a.AppFees)
+	if raw, found := object["amountFormatted"]; found {
+		err = json.Unmarshal(raw, &a.AmountFormatted)
 		if err != nil {
-			return fmt.Errorf("error reading 'appFees': %w", err)
+			return fmt.Errorf("error reading 'amountFormatted': %w", err)
 		}
-		delete(object, "appFees")
+		delete(object, "amountFormatted")
+	}
+
+	if raw, found := object["amountUsd"]; found {
+		err = json.Unmarshal(raw, &a.AmountUSD)
+		if err != nil {
+			return fmt.Errorf("error reading 'amountUsd': %w", err)
+		}
+		delete(object, "amountUsd")
+	}
+
+	if raw, found := object["bps"]; found {
+		err = json.Unmarshal(raw, &a.Bps)
+		if err != nil {
+			return fmt.Errorf("error reading 'bps': %w", err)
+		}
+		delete(object, "bps")
+	}
+
+	if raw, found := object["recipient"]; found {
+		err = json.Unmarshal(raw, &a.Recipient)
+		if err != nil {
+			return fmt.Errorf("error reading 'recipient': %w", err)
+		}
+		delete(object, "recipient")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for RequestV3AppFee to handle AdditionalProperties
+func (a RequestV3AppFee) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Amount != nil {
+		object["amount"], err = json.Marshal(a.Amount)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'amount': %w", err)
+		}
+	}
+
+	if a.AmountFormatted != nil {
+		object["amountFormatted"], err = json.Marshal(a.AmountFormatted)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'amountFormatted': %w", err)
+		}
+	}
+
+	if a.AmountUSD != nil {
+		object["amountUsd"], err = json.Marshal(a.AmountUSD)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'amountUsd': %w", err)
+		}
+	}
+
+	if a.Bps != nil {
+		object["bps"], err = json.Marshal(a.Bps)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'bps': %w", err)
+		}
+	}
+
+	if a.Recipient != nil {
+		object["recipient"], err = json.Marshal(a.Recipient)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'recipient': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for RequestV3AppFees. Returns the specified
+// element and whether it was found
+func (a RequestV3AppFees) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for RequestV3AppFees
+func (a *RequestV3AppFees) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for RequestV3AppFees to handle AdditionalProperties
+func (a *RequestV3AppFees) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["actual"]; found {
+		err = json.Unmarshal(raw, &a.Actual)
+		if err != nil {
+			return fmt.Errorf("error reading 'actual': %w", err)
+		}
+		delete(object, "actual")
 	}
 
 	if raw, found := object["currency"]; found {
@@ -8909,20 +9601,110 @@ func (a *RequestData) UnmarshalJSON(b []byte) error {
 		delete(object, "currency")
 	}
 
-	if raw, found := object["currencyObject"]; found {
-		err = json.Unmarshal(raw, &a.CurrencyObject)
+	if raw, found := object["quoted"]; found {
+		err = json.Unmarshal(raw, &a.Quoted)
 		if err != nil {
-			return fmt.Errorf("error reading 'currencyObject': %w", err)
+			return fmt.Errorf("error reading 'quoted': %w", err)
 		}
-		delete(object, "currencyObject")
+		delete(object, "quoted")
 	}
 
-	if raw, found := object["expandedPriceImpact"]; found {
-		err = json.Unmarshal(raw, &a.ExpandedPriceImpact)
-		if err != nil {
-			return fmt.Errorf("error reading 'expandedPriceImpact': %w", err)
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
 		}
-		delete(object, "expandedPriceImpact")
+	}
+	return nil
+}
+
+// Override default JSON handling for RequestV3AppFees to handle AdditionalProperties
+func (a RequestV3AppFees) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Actual != nil {
+		object["actual"], err = json.Marshal(a.Actual)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'actual': %w", err)
+		}
+	}
+
+	if a.Currency != nil {
+		object["currency"], err = json.Marshal(a.Currency)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'currency': %w", err)
+		}
+	}
+
+	if a.Quoted != nil {
+		object["quoted"], err = json.Marshal(a.Quoted)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for RequestV3Data. Returns the specified
+// element and whether it was found
+func (a RequestV3Data) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for RequestV3Data
+func (a *RequestV3Data) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for RequestV3Data to handle AdditionalProperties
+func (a *RequestV3Data) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["apiKeyName"]; found {
+		err = json.Unmarshal(raw, &a.APIKeyName)
+		if err != nil {
+			return fmt.Errorf("error reading 'apiKeyName': %w", err)
+		}
+		delete(object, "apiKeyName")
+	}
+
+	if raw, found := object["appFees"]; found {
+		err = json.Unmarshal(raw, &a.AppFees)
+		if err != nil {
+			return fmt.Errorf("error reading 'appFees': %w", err)
+		}
+		delete(object, "appFees")
+	}
+
+	if raw, found := object["externalMetadata"]; found {
+		err = json.Unmarshal(raw, &a.ExternalMetadata)
+		if err != nil {
+			return fmt.Errorf("error reading 'externalMetadata': %w", err)
+		}
+		delete(object, "externalMetadata")
 	}
 
 	if raw, found := object["failReason"]; found {
@@ -8957,22 +9739,6 @@ func (a *RequestData) UnmarshalJSON(b []byte) error {
 		delete(object, "failedTxHash")
 	}
 
-	if raw, found := object["feeCurrency"]; found {
-		err = json.Unmarshal(raw, &a.FeeCurrency)
-		if err != nil {
-			return fmt.Errorf("error reading 'feeCurrency': %w", err)
-		}
-		delete(object, "feeCurrency")
-	}
-
-	if raw, found := object["feeCurrencyObject"]; found {
-		err = json.Unmarshal(raw, &a.FeeCurrencyObject)
-		if err != nil {
-			return fmt.Errorf("error reading 'feeCurrencyObject': %w", err)
-		}
-		delete(object, "feeCurrencyObject")
-	}
-
 	if raw, found := object["feeSponsorship"]; found {
 		err = json.Unmarshal(raw, &a.FeeSponsorship)
 		if err != nil {
@@ -8989,28 +9755,12 @@ func (a *RequestData) UnmarshalJSON(b []byte) error {
 		delete(object, "fees")
 	}
 
-	if raw, found := object["feesUsd"]; found {
-		err = json.Unmarshal(raw, &a.FeesUSD)
-		if err != nil {
-			return fmt.Errorf("error reading 'feesUsd': %w", err)
-		}
-		delete(object, "feesUsd")
-	}
-
 	if raw, found := object["inTxs"]; found {
 		err = json.Unmarshal(raw, &a.InTxs)
 		if err != nil {
 			return fmt.Errorf("error reading 'inTxs': %w", err)
 		}
 		delete(object, "inTxs")
-	}
-
-	if raw, found := object["metadata"]; found {
-		err = json.Unmarshal(raw, &a.Metadata)
-		if err != nil {
-			return fmt.Errorf("error reading 'metadata': %w", err)
-		}
-		delete(object, "metadata")
 	}
 
 	if raw, found := object["outTxs"]; found {
@@ -9021,14 +9771,6 @@ func (a *RequestData) UnmarshalJSON(b []byte) error {
 		delete(object, "outTxs")
 	}
 
-	if raw, found := object["paidAppFees"]; found {
-		err = json.Unmarshal(raw, &a.PaidAppFees)
-		if err != nil {
-			return fmt.Errorf("error reading 'paidAppFees': %w", err)
-		}
-		delete(object, "paidAppFees")
-	}
-
 	if raw, found := object["platformFee"]; found {
 		err = json.Unmarshal(raw, &a.PlatformFee)
 		if err != nil {
@@ -9037,12 +9779,20 @@ func (a *RequestData) UnmarshalJSON(b []byte) error {
 		delete(object, "platformFee")
 	}
 
-	if raw, found := object["price"]; found {
-		err = json.Unmarshal(raw, &a.Price)
+	if raw, found := object["quoteOraclePrice"]; found {
+		err = json.Unmarshal(raw, &a.QuoteOraclePrice)
 		if err != nil {
-			return fmt.Errorf("error reading 'price': %w", err)
+			return fmt.Errorf("error reading 'quoteOraclePrice': %w", err)
 		}
-		delete(object, "price")
+		delete(object, "quoteOraclePrice")
+	}
+
+	if raw, found := object["referrer"]; found {
+		err = json.Unmarshal(raw, &a.Referrer)
+		if err != nil {
+			return fmt.Errorf("error reading 'referrer': %w", err)
+		}
+		delete(object, "referrer")
 	}
 
 	if raw, found := object["refundCurrencyData"]; found {
@@ -9061,28 +9811,20 @@ func (a *RequestData) UnmarshalJSON(b []byte) error {
 		delete(object, "refundFailReason")
 	}
 
+	if raw, found := object["route"]; found {
+		err = json.Unmarshal(raw, &a.Route)
+		if err != nil {
+			return fmt.Errorf("error reading 'route': %w", err)
+		}
+		delete(object, "route")
+	}
+
 	if raw, found := object["slippageTolerance"]; found {
 		err = json.Unmarshal(raw, &a.SlippageTolerance)
 		if err != nil {
 			return fmt.Errorf("error reading 'slippageTolerance': %w", err)
 		}
 		delete(object, "slippageTolerance")
-	}
-
-	if raw, found := object["subsidizedFee"]; found {
-		err = json.Unmarshal(raw, &a.SubsidizedFee)
-		if err != nil {
-			return fmt.Errorf("error reading 'subsidizedFee': %w", err)
-		}
-		delete(object, "subsidizedFee")
-	}
-
-	if raw, found := object["subsidizedRequest"]; found {
-		err = json.Unmarshal(raw, &a.SubsidizedRequest)
-		if err != nil {
-			return fmt.Errorf("error reading 'subsidizedRequest': %w", err)
-		}
-		delete(object, "subsidizedRequest")
 	}
 
 	if raw, found := object["timeEstimate"]; found {
@@ -9123,15 +9865,15 @@ func (a *RequestData) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for RequestData to handle AdditionalProperties
-func (a RequestData) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for RequestV3Data to handle AdditionalProperties
+func (a RequestV3Data) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
-	if a.AppFeeCurrencyObject != nil {
-		object["appFeeCurrencyObject"], err = json.Marshal(a.AppFeeCurrencyObject)
+	if a.APIKeyName != nil {
+		object["apiKeyName"], err = json.Marshal(a.APIKeyName)
 		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'appFeeCurrencyObject': %w", err)
+			return nil, fmt.Errorf("error marshaling 'apiKeyName': %w", err)
 		}
 	}
 
@@ -9142,24 +9884,10 @@ func (a RequestData) MarshalJSON() ([]byte, error) {
 		}
 	}
 
-	if a.Currency != nil {
-		object["currency"], err = json.Marshal(a.Currency)
+	if a.ExternalMetadata != nil {
+		object["externalMetadata"], err = json.Marshal(a.ExternalMetadata)
 		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'currency': %w", err)
-		}
-	}
-
-	if a.CurrencyObject != nil {
-		object["currencyObject"], err = json.Marshal(a.CurrencyObject)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'currencyObject': %w", err)
-		}
-	}
-
-	if a.ExpandedPriceImpact != nil {
-		object["expandedPriceImpact"], err = json.Marshal(a.ExpandedPriceImpact)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'expandedPriceImpact': %w", err)
+			return nil, fmt.Errorf("error marshaling 'externalMetadata': %w", err)
 		}
 	}
 
@@ -9191,20 +9919,6 @@ func (a RequestData) MarshalJSON() ([]byte, error) {
 		}
 	}
 
-	if a.FeeCurrency != nil {
-		object["feeCurrency"], err = json.Marshal(a.FeeCurrency)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'feeCurrency': %w", err)
-		}
-	}
-
-	if a.FeeCurrencyObject != nil {
-		object["feeCurrencyObject"], err = json.Marshal(a.FeeCurrencyObject)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'feeCurrencyObject': %w", err)
-		}
-	}
-
 	if a.FeeSponsorship != nil {
 		object["feeSponsorship"], err = json.Marshal(a.FeeSponsorship)
 		if err != nil {
@@ -9219,24 +9933,10 @@ func (a RequestData) MarshalJSON() ([]byte, error) {
 		}
 	}
 
-	if a.FeesUSD != nil {
-		object["feesUsd"], err = json.Marshal(a.FeesUSD)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'feesUsd': %w", err)
-		}
-	}
-
 	if a.InTxs != nil {
 		object["inTxs"], err = json.Marshal(a.InTxs)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'inTxs': %w", err)
-		}
-	}
-
-	if a.Metadata != nil {
-		object["metadata"], err = json.Marshal(a.Metadata)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'metadata': %w", err)
 		}
 	}
 
@@ -9247,13 +9947,6 @@ func (a RequestData) MarshalJSON() ([]byte, error) {
 		}
 	}
 
-	if a.PaidAppFees != nil {
-		object["paidAppFees"], err = json.Marshal(a.PaidAppFees)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'paidAppFees': %w", err)
-		}
-	}
-
 	if a.PlatformFee != nil {
 		object["platformFee"], err = json.Marshal(a.PlatformFee)
 		if err != nil {
@@ -9261,10 +9954,17 @@ func (a RequestData) MarshalJSON() ([]byte, error) {
 		}
 	}
 
-	if a.Price != nil {
-		object["price"], err = json.Marshal(a.Price)
+	if a.QuoteOraclePrice != nil {
+		object["quoteOraclePrice"], err = json.Marshal(a.QuoteOraclePrice)
 		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'price': %w", err)
+			return nil, fmt.Errorf("error marshaling 'quoteOraclePrice': %w", err)
+		}
+	}
+
+	if a.Referrer != nil {
+		object["referrer"], err = json.Marshal(a.Referrer)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'referrer': %w", err)
 		}
 	}
 
@@ -9282,24 +9982,17 @@ func (a RequestData) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.Route != nil {
+		object["route"], err = json.Marshal(a.Route)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'route': %w", err)
+		}
+	}
+
 	if a.SlippageTolerance != nil {
 		object["slippageTolerance"], err = json.Marshal(a.SlippageTolerance)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'slippageTolerance': %w", err)
-		}
-	}
-
-	if a.SubsidizedFee != nil {
-		object["subsidizedFee"], err = json.Marshal(a.SubsidizedFee)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'subsidizedFee': %w", err)
-		}
-	}
-
-	if a.SubsidizedRequest != nil {
-		object["subsidizedRequest"], err = json.Marshal(a.SubsidizedRequest)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'subsidizedRequest': %w", err)
 		}
 	}
 
@@ -9333,25 +10026,756 @@ func (a RequestData) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for RequestTransaction. Returns the specified
+// Getter for additional properties for RequestV3ExternalMetadata. Returns the specified
 // element and whether it was found
-func (a RequestTransaction) Get(fieldName string) (value interface{}, found bool) {
+func (a RequestV3ExternalMetadata) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for RequestTransaction
-func (a *RequestTransaction) Set(fieldName string, value interface{}) {
+// Setter for additional properties for RequestV3ExternalMetadata
+func (a *RequestV3ExternalMetadata) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for RequestTransaction to handle AdditionalProperties
-func (a *RequestTransaction) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for RequestV3ExternalMetadata to handle AdditionalProperties
+func (a *RequestV3ExternalMetadata) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["moonpayId"]; found {
+		err = json.Unmarshal(raw, &a.MoonpayID)
+		if err != nil {
+			return fmt.Errorf("error reading 'moonpayId': %w", err)
+		}
+		delete(object, "moonpayId")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for RequestV3ExternalMetadata to handle AdditionalProperties
+func (a RequestV3ExternalMetadata) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.MoonpayID != nil {
+		object["moonpayId"], err = json.Marshal(a.MoonpayID)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'moonpayId': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for RequestV3FeeAmount. Returns the specified
+// element and whether it was found
+func (a RequestV3FeeAmount) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for RequestV3FeeAmount
+func (a *RequestV3FeeAmount) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for RequestV3FeeAmount to handle AdditionalProperties
+func (a *RequestV3FeeAmount) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["amount"]; found {
+		err = json.Unmarshal(raw, &a.Amount)
+		if err != nil {
+			return fmt.Errorf("error reading 'amount': %w", err)
+		}
+		delete(object, "amount")
+	}
+
+	if raw, found := object["amountFormatted"]; found {
+		err = json.Unmarshal(raw, &a.AmountFormatted)
+		if err != nil {
+			return fmt.Errorf("error reading 'amountFormatted': %w", err)
+		}
+		delete(object, "amountFormatted")
+	}
+
+	if raw, found := object["usd"]; found {
+		err = json.Unmarshal(raw, &a.USD)
+		if err != nil {
+			return fmt.Errorf("error reading 'usd': %w", err)
+		}
+		delete(object, "usd")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for RequestV3FeeAmount to handle AdditionalProperties
+func (a RequestV3FeeAmount) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Amount != nil {
+		object["amount"], err = json.Marshal(a.Amount)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'amount': %w", err)
+		}
+	}
+
+	if a.AmountFormatted != nil {
+		object["amountFormatted"], err = json.Marshal(a.AmountFormatted)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'amountFormatted': %w", err)
+		}
+	}
+
+	if a.USD != nil {
+		object["usd"], err = json.Marshal(a.USD)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'usd': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for RequestV3Fees. Returns the specified
+// element and whether it was found
+func (a RequestV3Fees) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for RequestV3Fees
+func (a *RequestV3Fees) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for RequestV3Fees to handle AdditionalProperties
+func (a *RequestV3Fees) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["actual"]; found {
+		err = json.Unmarshal(raw, &a.Actual)
+		if err != nil {
+			return fmt.Errorf("error reading 'actual': %w", err)
+		}
+		delete(object, "actual")
+	}
+
+	if raw, found := object["currency"]; found {
+		err = json.Unmarshal(raw, &a.Currency)
+		if err != nil {
+			return fmt.Errorf("error reading 'currency': %w", err)
+		}
+		delete(object, "currency")
+	}
+
+	if raw, found := object["quoted"]; found {
+		err = json.Unmarshal(raw, &a.Quoted)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted': %w", err)
+		}
+		delete(object, "quoted")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for RequestV3Fees to handle AdditionalProperties
+func (a RequestV3Fees) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Actual != nil {
+		object["actual"], err = json.Marshal(a.Actual)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'actual': %w", err)
+		}
+	}
+
+	if a.Currency != nil {
+		object["currency"], err = json.Marshal(a.Currency)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'currency': %w", err)
+		}
+	}
+
+	if a.Quoted != nil {
+		object["quoted"], err = json.Marshal(a.Quoted)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for RequestV3FeesPhase. Returns the specified
+// element and whether it was found
+func (a RequestV3FeesPhase) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for RequestV3FeesPhase
+func (a *RequestV3FeesPhase) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for RequestV3FeesPhase to handle AdditionalProperties
+func (a *RequestV3FeesPhase) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["app"]; found {
+		err = json.Unmarshal(raw, &a.App)
+		if err != nil {
+			return fmt.Errorf("error reading 'app': %w", err)
+		}
+		delete(object, "app")
+	}
+
+	if raw, found := object["execution"]; found {
+		err = json.Unmarshal(raw, &a.Execution)
+		if err != nil {
+			return fmt.Errorf("error reading 'execution': %w", err)
+		}
+		delete(object, "execution")
+	}
+
+	if raw, found := object["platform"]; found {
+		err = json.Unmarshal(raw, &a.Platform)
+		if err != nil {
+			return fmt.Errorf("error reading 'platform': %w", err)
+		}
+		delete(object, "platform")
+	}
+
+	if raw, found := object["sponsored"]; found {
+		err = json.Unmarshal(raw, &a.Sponsored)
+		if err != nil {
+			return fmt.Errorf("error reading 'sponsored': %w", err)
+		}
+		delete(object, "sponsored")
+	}
+
+	if raw, found := object["swap"]; found {
+		err = json.Unmarshal(raw, &a.Swap)
+		if err != nil {
+			return fmt.Errorf("error reading 'swap': %w", err)
+		}
+		delete(object, "swap")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for RequestV3FeesPhase to handle AdditionalProperties
+func (a RequestV3FeesPhase) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.App != nil {
+		object["app"], err = json.Marshal(a.App)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'app': %w", err)
+		}
+	}
+
+	if a.Execution != nil {
+		object["execution"], err = json.Marshal(a.Execution)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'execution': %w", err)
+		}
+	}
+
+	if a.Platform != nil {
+		object["platform"], err = json.Marshal(a.Platform)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'platform': %w", err)
+		}
+	}
+
+	if a.Sponsored != nil {
+		object["sponsored"], err = json.Marshal(a.Sponsored)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'sponsored': %w", err)
+		}
+	}
+
+	if a.Swap != nil {
+		object["swap"], err = json.Marshal(a.Swap)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'swap': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for RequestV3Route. Returns the specified
+// element and whether it was found
+func (a RequestV3Route) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for RequestV3Route
+func (a *RequestV3Route) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for RequestV3Route to handle AdditionalProperties
+func (a *RequestV3Route) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["actual"]; found {
+		err = json.Unmarshal(raw, &a.Actual)
+		if err != nil {
+			return fmt.Errorf("error reading 'actual': %w", err)
+		}
+		delete(object, "actual")
+	}
+
+	if raw, found := object["includedDestinationSwapSources"]; found {
+		err = json.Unmarshal(raw, &a.IncludedDestinationSwapSources)
+		if err != nil {
+			return fmt.Errorf("error reading 'includedDestinationSwapSources': %w", err)
+		}
+		delete(object, "includedDestinationSwapSources")
+	}
+
+	if raw, found := object["includedOriginSwapSources"]; found {
+		err = json.Unmarshal(raw, &a.IncludedOriginSwapSources)
+		if err != nil {
+			return fmt.Errorf("error reading 'includedOriginSwapSources': %w", err)
+		}
+		delete(object, "includedOriginSwapSources")
+	}
+
+	if raw, found := object["includedSwapSources"]; found {
+		err = json.Unmarshal(raw, &a.IncludedSwapSources)
+		if err != nil {
+			return fmt.Errorf("error reading 'includedSwapSources': %w", err)
+		}
+		delete(object, "includedSwapSources")
+	}
+
+	if raw, found := object["quoted"]; found {
+		err = json.Unmarshal(raw, &a.Quoted)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted': %w", err)
+		}
+		delete(object, "quoted")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for RequestV3Route to handle AdditionalProperties
+func (a RequestV3Route) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Actual != nil {
+		object["actual"], err = json.Marshal(a.Actual)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'actual': %w", err)
+		}
+	}
+
+	if a.IncludedDestinationSwapSources != nil {
+		object["includedDestinationSwapSources"], err = json.Marshal(a.IncludedDestinationSwapSources)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'includedDestinationSwapSources': %w", err)
+		}
+	}
+
+	if a.IncludedOriginSwapSources != nil {
+		object["includedOriginSwapSources"], err = json.Marshal(a.IncludedOriginSwapSources)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'includedOriginSwapSources': %w", err)
+		}
+	}
+
+	if a.IncludedSwapSources != nil {
+		object["includedSwapSources"], err = json.Marshal(a.IncludedSwapSources)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'includedSwapSources': %w", err)
+		}
+	}
+
+	if a.Quoted != nil {
+		object["quoted"], err = json.Marshal(a.Quoted)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for RequestV3RouteLeg. Returns the specified
+// element and whether it was found
+func (a RequestV3RouteLeg) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for RequestV3RouteLeg
+func (a *RequestV3RouteLeg) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for RequestV3RouteLeg to handle AdditionalProperties
+func (a *RequestV3RouteLeg) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["currencyGasTopup"]; found {
+		err = json.Unmarshal(raw, &a.CurrencyGasTopup)
+		if err != nil {
+			return fmt.Errorf("error reading 'currencyGasTopup': %w", err)
+		}
+		delete(object, "currencyGasTopup")
+	}
+
+	if raw, found := object["inputCurrency"]; found {
+		err = json.Unmarshal(raw, &a.InputCurrency)
+		if err != nil {
+			return fmt.Errorf("error reading 'inputCurrency': %w", err)
+		}
+		delete(object, "inputCurrency")
+	}
+
+	if raw, found := object["outputCurrency"]; found {
+		err = json.Unmarshal(raw, &a.OutputCurrency)
+		if err != nil {
+			return fmt.Errorf("error reading 'outputCurrency': %w", err)
+		}
+		delete(object, "outputCurrency")
+	}
+
+	if raw, found := object["router"]; found {
+		err = json.Unmarshal(raw, &a.Router)
+		if err != nil {
+			return fmt.Errorf("error reading 'router': %w", err)
+		}
+		delete(object, "router")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for RequestV3RouteLeg to handle AdditionalProperties
+func (a RequestV3RouteLeg) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.CurrencyGasTopup != nil {
+		object["currencyGasTopup"], err = json.Marshal(a.CurrencyGasTopup)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'currencyGasTopup': %w", err)
+		}
+	}
+
+	if a.InputCurrency != nil {
+		object["inputCurrency"], err = json.Marshal(a.InputCurrency)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'inputCurrency': %w", err)
+		}
+	}
+
+	if a.OutputCurrency != nil {
+		object["outputCurrency"], err = json.Marshal(a.OutputCurrency)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'outputCurrency': %w", err)
+		}
+	}
+
+	if a.Router != nil {
+		object["router"], err = json.Marshal(a.Router)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'router': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for RequestV3RoutePhase. Returns the specified
+// element and whether it was found
+func (a RequestV3RoutePhase) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for RequestV3RoutePhase
+func (a *RequestV3RoutePhase) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for RequestV3RoutePhase to handle AdditionalProperties
+func (a *RequestV3RoutePhase) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["destination"]; found {
+		err = json.Unmarshal(raw, &a.Destination)
+		if err != nil {
+			return fmt.Errorf("error reading 'destination': %w", err)
+		}
+		delete(object, "destination")
+	}
+
+	if raw, found := object["origin"]; found {
+		err = json.Unmarshal(raw, &a.Origin)
+		if err != nil {
+			return fmt.Errorf("error reading 'origin': %w", err)
+		}
+		delete(object, "origin")
+	}
+
+	if raw, found := object["rate"]; found {
+		err = json.Unmarshal(raw, &a.Rate)
+		if err != nil {
+			return fmt.Errorf("error reading 'rate': %w", err)
+		}
+		delete(object, "rate")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for RequestV3RoutePhase to handle AdditionalProperties
+func (a RequestV3RoutePhase) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Destination != nil {
+		object["destination"], err = json.Marshal(a.Destination)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'destination': %w", err)
+		}
+	}
+
+	if a.Origin != nil {
+		object["origin"], err = json.Marshal(a.Origin)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'origin': %w", err)
+		}
+	}
+
+	if a.Rate != nil {
+		object["rate"], err = json.Marshal(a.Rate)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'rate': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for RequestV3Transaction. Returns the specified
+// element and whether it was found
+func (a RequestV3Transaction) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for RequestV3Transaction
+func (a *RequestV3Transaction) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for RequestV3Transaction to handle AdditionalProperties
+func (a *RequestV3Transaction) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -9390,12 +10814,12 @@ func (a *RequestTransaction) UnmarshalJSON(b []byte) error {
 		delete(object, "fee")
 	}
 
-	if raw, found := object["hash"]; found {
-		err = json.Unmarshal(raw, &a.Hash)
+	if raw, found := object["feeUsd"]; found {
+		err = json.Unmarshal(raw, &a.FeeUSD)
 		if err != nil {
-			return fmt.Errorf("error reading 'hash': %w", err)
+			return fmt.Errorf("error reading 'feeUsd': %w", err)
 		}
-		delete(object, "hash")
+		delete(object, "feeUsd")
 	}
 
 	if raw, found := object["stateChanges"]; found {
@@ -9422,6 +10846,14 @@ func (a *RequestTransaction) UnmarshalJSON(b []byte) error {
 		delete(object, "timestamp")
 	}
 
+	if raw, found := object["txHash"]; found {
+		err = json.Unmarshal(raw, &a.TxHash)
+		if err != nil {
+			return fmt.Errorf("error reading 'txHash': %w", err)
+		}
+		delete(object, "txHash")
+	}
+
 	if raw, found := object["type"]; found {
 		err = json.Unmarshal(raw, &a.Type)
 		if err != nil {
@@ -9444,8 +10876,8 @@ func (a *RequestTransaction) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for RequestTransaction to handle AdditionalProperties
-func (a RequestTransaction) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for RequestV3Transaction to handle AdditionalProperties
+func (a RequestV3Transaction) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -9475,10 +10907,10 @@ func (a RequestTransaction) MarshalJSON() ([]byte, error) {
 		}
 	}
 
-	if a.Hash != nil {
-		object["hash"], err = json.Marshal(a.Hash)
+	if a.FeeUSD != nil {
+		object["feeUsd"], err = json.Marshal(a.FeeUSD)
 		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'hash': %w", err)
+			return nil, fmt.Errorf("error marshaling 'feeUsd': %w", err)
 		}
 	}
 
@@ -9501,6 +10933,13 @@ func (a RequestTransaction) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.TxHash != nil {
+		object["txHash"], err = json.Marshal(a.TxHash)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'txHash': %w", err)
+		}
+	}
+
 	if a.Type != nil {
 		object["type"], err = json.Marshal(a.Type)
 		if err != nil {
@@ -9517,25 +10956,25 @@ func (a RequestTransaction) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for RequestsResponse. Returns the specified
+// Getter for additional properties for RequestsV3Response. Returns the specified
 // element and whether it was found
-func (a RequestsResponse) Get(fieldName string) (value interface{}, found bool) {
+func (a RequestsV3Response) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for RequestsResponse
-func (a *RequestsResponse) Set(fieldName string, value interface{}) {
+// Setter for additional properties for RequestsV3Response
+func (a *RequestsV3Response) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for RequestsResponse to handle AdditionalProperties
-func (a *RequestsResponse) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for RequestsV3Response to handle AdditionalProperties
+func (a *RequestsV3Response) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -9558,6 +10997,14 @@ func (a *RequestsResponse) UnmarshalJSON(b []byte) error {
 		delete(object, "requests")
 	}
 
+	if raw, found := object["total"]; found {
+		err = json.Unmarshal(raw, &a.Total)
+		if err != nil {
+			return fmt.Errorf("error reading 'total': %w", err)
+		}
+		delete(object, "total")
+	}
+
 	if len(object) != 0 {
 		a.AdditionalProperties = make(map[string]interface{})
 		for fieldName, fieldBuf := range object {
@@ -9572,8 +11019,8 @@ func (a *RequestsResponse) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for RequestsResponse to handle AdditionalProperties
-func (a RequestsResponse) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for RequestsV3Response to handle AdditionalProperties
+func (a RequestsV3Response) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -9588,6 +11035,13 @@ func (a RequestsResponse) MarshalJSON() ([]byte, error) {
 		object["requests"], err = json.Marshal(a.Requests)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'requests': %w", err)
+		}
+	}
+
+	if a.Total != nil {
+		object["total"], err = json.Marshal(a.Total)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'total': %w", err)
 		}
 	}
 
@@ -11261,8 +12715,8 @@ type ClientInterface interface {
 
 	GetQuoteV2(ctx context.Context, body GetQuoteV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetRequestsV2 request
-	GetRequestsV2(ctx context.Context, params *GetRequestsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// GetRequestsV3 request
+	GetRequestsV3(ctx context.Context, params *GetRequestsV3Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSwapSources request
 	GetSwapSources(ctx context.Context, params *GetSwapSourcesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -11583,8 +13037,8 @@ func (c *Client) GetQuoteV2(ctx context.Context, body GetQuoteV2JSONRequestBody,
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetRequestsV2(ctx context.Context, params *GetRequestsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetRequestsV2Request(c.Server, params)
+func (c *Client) GetRequestsV3(ctx context.Context, params *GetRequestsV3Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRequestsV3Request(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -12447,8 +13901,8 @@ func NewGetQuoteV2RequestWithBody(server string, contentType string, body io.Rea
 	return req, nil
 }
 
-// NewGetRequestsV2Request generates requests for GetRequestsV2
-func NewGetRequestsV2Request(server string, params *GetRequestsV2Params) (*http.Request, error) {
+// NewGetRequestsV3Request generates requests for GetRequestsV3
+func NewGetRequestsV3Request(server string, params *GetRequestsV3Params) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -12456,7 +13910,7 @@ func NewGetRequestsV2Request(server string, params *GetRequestsV2Params) (*http.
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/requests/v2")
+	operationPath := fmt.Sprintf("/requests/v3")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -12499,6 +13953,18 @@ func NewGetRequestsV2Request(server string, params *GetRequestsV2Params) (*http.
 
 		}
 
+		if params.IncludeTotal != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeTotal", *params.IncludeTotal, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.User != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user", *params.User, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -12511,45 +13977,9 @@ func NewGetRequestsV2Request(server string, params *GetRequestsV2Params) (*http.
 
 		}
 
-		if params.Hash != nil {
+		if params.Term != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hash", *params.Hash, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.OriginChainID != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "originChainId", *params.OriginChainID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.DestinationChainID != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "destinationChainId", *params.DestinationChainID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PrivateChainsToInclude != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "privateChainsToInclude", *params.PrivateChainsToInclude, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "term", *params.Term, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -12583,9 +14013,273 @@ func NewGetRequestsV2Request(server string, params *GetRequestsV2Params) (*http.
 
 		}
 
-		if params.IncludeOrderData != nil {
+		if params.DepositTxHash != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeOrderData", *params.IncludeOrderData, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "depositTxHash", *params.DepositTxHash, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FillTxHash != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "fillTxHash", *params.FillTxHash, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RefundTxHash != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refundTxHash", *params.RefundTxHash, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OriginChainID != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "originChainId", *params.OriginChainID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DestinationChainID != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "destinationChainId", *params.DestinationChainID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ChainID != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "chainId", *params.ChainID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PrivateChainsToInclude != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "privateChainsToInclude", *params.PrivateChainsToInclude, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DepositAddress != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "depositAddress", *params.DepositAddress, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Recipient != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "recipient", *params.Recipient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FailReason != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "failReason", *params.FailReason, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RefundFailReason != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "refundFailReason", *params.RefundFailReason, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.APIKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "apiKey", *params.APIKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RequestType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "requestType", *params.RequestType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Referrer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "referrer", *params.Referrer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CurrencyInChainID != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currencyInChainId", *params.CurrencyInChainID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CurrencyOutChainID != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currencyOutChainId", *params.CurrencyOutChainID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CurrencyInAddress != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currencyInAddress", *params.CurrencyInAddress, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CurrencyOutAddress != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currencyOutAddress", *params.CurrencyOutAddress, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CurrencyInSymbol != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currencyInSymbol", *params.CurrencyInSymbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CurrencyOutSymbol != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currencyOutSymbol", *params.CurrencyOutSymbol, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortBy", *params.SortBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDirection != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortDirection", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -12643,9 +14337,9 @@ func NewGetRequestsV2Request(server string, params *GetRequestsV2Params) (*http.
 
 		}
 
-		if params.ChainID != nil {
+		if params.AmountUSDMin != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "chainId", *params.ChainID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "amountUsdMin", *params.AmountUSDMin, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -12655,9 +14349,9 @@ func NewGetRequestsV2Request(server string, params *GetRequestsV2Params) (*http.
 
 		}
 
-		if params.Referrer != nil {
+		if params.AmountUSDMax != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "referrer", *params.Referrer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "amountUsdMax", *params.AmountUSDMax, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -12667,9 +14361,69 @@ func NewGetRequestsV2Request(server string, params *GetRequestsV2Params) (*http.
 
 		}
 
-		if params.DepositAddress != nil {
+		if params.AppFeesAmountUSDMin != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "depositAddress", *params.DepositAddress, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "appFeesAmountUsdMin", *params.AppFeesAmountUSDMin, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AppFeesAmountUSDMax != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "appFeesAmountUsdMax", *params.AppFeesAmountUSDMax, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FillTimeMin != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "fillTimeMin", *params.FillTimeMin, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FillTimeMax != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "fillTimeMax", *params.FillTimeMax, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Features != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "features", *params.Features, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeAuthenticatedData != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeAuthenticatedData", *params.IncludeAuthenticatedData, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -12691,45 +14445,9 @@ func NewGetRequestsV2Request(server string, params *GetRequestsV2Params) (*http.
 
 		}
 
-		if params.Status != nil {
+		if params.Filters != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.APIKey != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "apiKey", *params.APIKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortBy != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortBy", *params.SortBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SortDirection != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortDirection", *params.SortDirection, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters", *params.Filters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -13036,8 +14754,8 @@ type ClientWithResponsesInterface interface {
 
 	GetQuoteV2WithResponse(ctx context.Context, body GetQuoteV2JSONRequestBody, reqEditors ...RequestEditorFn) (*GetQuoteV2Response, error)
 
-	// GetRequestsV2WithResponse request
-	GetRequestsV2WithResponse(ctx context.Context, params *GetRequestsV2Params, reqEditors ...RequestEditorFn) (*GetRequestsV2Response, error)
+	// GetRequestsV3WithResponse request
+	GetRequestsV3WithResponse(ctx context.Context, params *GetRequestsV3Params, reqEditors ...RequestEditorFn) (*GetRequestsV3Response, error)
 
 	// GetSwapSourcesWithResponse request
 	GetSwapSourcesWithResponse(ctx context.Context, params *GetSwapSourcesParams, reqEditors ...RequestEditorFn) (*GetSwapSourcesResponse, error)
@@ -13568,15 +15286,16 @@ func (r GetQuoteV2Response) ContentType() string {
 	return ""
 }
 
-type GetRequestsV2Response struct {
+type GetRequestsV3Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *RequestsResponse
+	JSON200      *RequestsV3Response
 	JSON400      *Error
+	JSON403      *Error
 }
 
 // Status returns HTTPResponse.Status
-func (r GetRequestsV2Response) Status() string {
+func (r GetRequestsV3Response) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -13584,7 +15303,7 @@ func (r GetRequestsV2Response) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetRequestsV2Response) StatusCode() int {
+func (r GetRequestsV3Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -13592,7 +15311,7 @@ func (r GetRequestsV2Response) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetRequestsV2Response) ContentType() string {
+func (r GetRequestsV3Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -13944,13 +15663,13 @@ func (c *ClientWithResponses) GetQuoteV2WithResponse(ctx context.Context, body G
 	return ParseGetQuoteV2Response(rsp)
 }
 
-// GetRequestsV2WithResponse request returning *GetRequestsV2Response
-func (c *ClientWithResponses) GetRequestsV2WithResponse(ctx context.Context, params *GetRequestsV2Params, reqEditors ...RequestEditorFn) (*GetRequestsV2Response, error) {
-	rsp, err := c.GetRequestsV2(ctx, params, reqEditors...)
+// GetRequestsV3WithResponse request returning *GetRequestsV3Response
+func (c *ClientWithResponses) GetRequestsV3WithResponse(ctx context.Context, params *GetRequestsV3Params, reqEditors ...RequestEditorFn) (*GetRequestsV3Response, error) {
+	rsp, err := c.GetRequestsV3(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetRequestsV2Response(rsp)
+	return ParseGetRequestsV3Response(rsp)
 }
 
 // GetSwapSourcesWithResponse request returning *GetSwapSourcesResponse
@@ -14639,22 +16358,22 @@ func ParseGetQuoteV2Response(rsp *http.Response) (*GetQuoteV2Response, error) {
 	return response, nil
 }
 
-// ParseGetRequestsV2Response parses an HTTP response from a GetRequestsV2WithResponse call
-func ParseGetRequestsV2Response(rsp *http.Response) (*GetRequestsV2Response, error) {
+// ParseGetRequestsV3Response parses an HTTP response from a GetRequestsV3WithResponse call
+func ParseGetRequestsV3Response(rsp *http.Response) (*GetRequestsV3Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetRequestsV2Response{
+	response := &GetRequestsV3Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest RequestsResponse
+		var dest RequestsV3Response
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -14666,6 +16385,13 @@ func ParseGetRequestsV2Response(rsp *http.Response) (*GetRequestsV2Response, err
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	}
 
