@@ -1,6 +1,6 @@
 module github.com/kieran091/relaydex
 
-go 1.26.4
+go 1.26.3
 
 require github.com/oapi-codegen/runtime v1.4.1
 
